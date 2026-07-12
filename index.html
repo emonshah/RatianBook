@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>মূলনীতি — একাডেমিক বুক সিরিজ কালেকশন</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root {
+    --navy-dark: #0A1128;
+    --navy-mid: #1C2541;
+    --navy-light: #3A506B;
+    --gold: #D4AF37;
+    --gold-light: #F3C63F;
+    --crimson: #8B1E22;
+    --bg-light: #F4F7F6;
+    --white: #FFFFFF;
+    --text-dark: #1C2541;
+    --text-muted: #5C6B73;
+    --whatsapp-green: #25D366;
+    --line: rgba(212, 172, 55, 0.25);
+
+    --font-display: 'Lora', serif;
+    --font-body: 'Hind Siliguri', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    background: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 16px;
+    padding: 14px 28px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease;
+    text-decoration: none;
+  }
+  .btn:hover { transform: translateY(-3px); }
+  
+  .btn-primary {
+    background: var(--whatsapp-green);
+    color: #FFFFFF;
+    box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3);
+  }
+  .btn-primary:hover {
+    background: #20ba56;
+    box-shadow: 0 12px 30px rgba(37, 211, 102, 0.4);
+  }
+  
+  .btn-secondary {
+    background: var(--crimson);
+    color: #FFFFFF;
+    box-shadow: 0 8px 24px rgba(139, 30, 34, 0.25);
+  }
+  .btn-secondary:hover {
+    background: #75191c;
+    box-shadow: 0 12px 30px rgba(139, 30, 34, 0.35);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    border: 2px solid var(--gold);
+    color: var(--gold);
+  }
+  .btn-ghost:hover {
+    background: var(--gold);
+    color: var(--navy-dark);
+  }
+
+  /* Section Title */
+  .section-header {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    color: var(--crimson);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4vw, 38px);
+    color: var(--navy-dark);
+    font-weight: 700;
+  }
+
+  /* ===================== HERO SECTION ===================== */
+  .hero {
+    background: radial-gradient(circle at 80% 20%, rgba(58, 80, 107, 0.25), transparent 50%),
+                linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
+    color: #FFFFFF;
+    position: relative;
+    padding: 100px 0 125px;
+    border-bottom: 5px solid var(--gold);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 100px;
+    background: linear-gradient(to top, var(--bg-light), transparent);
+    pointer-events: none;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    color: var(--gold);
+    font-size: 14px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 15px;
+    font-weight: 600;
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(34px, 5vw, 52px);
+    line-height: 1.25;
+    margin-bottom: 24px;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .hero-sub {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 35px;
+    max-width: 550px;
+    line-height: 1.8;
+  }
+  
+  /* Hero Book Stack Visual */
+  .book-stack {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    height: 320px;
+  }
+  .stacked-book {
+    width: 170px;
+    aspect-ratio: 3/4.3;
+    border-radius: 4px;
+    box-shadow: -10px 15px 30px rgba(0,0,0,0.5);
+    position: absolute;
+    padding: 20px 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease;
+  }
+  .book-physics {
+    background: linear-gradient(135deg, #1D3557 0%, #102035 100%);
+    transform: rotate(-10deg) translate(-40px, -20px);
+    z-index: 1;
+  }
+  .book-chemistry {
+    background: linear-gradient(135deg, #064E3B 0%, #022C22 100%);
+    transform: rotate(5deg) translate(20px, 0px);
+    z-index: 3;
+  }
+  .book-math {
+    background: linear-gradient(135deg, #5B21B6 0%, #3B0764 100%);
+    transform: rotate(-3deg) translate(-10px, 10px);
+    z-index: 2;
+  }
+  .book-title-mini {
+    font-family: var(--font-display);
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  /* ===================== PRODUCT GRID SECTION ===================== */
+  .products-section {
+    padding: 100px 0;
+    background: var(--white);
+  }
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+  @media (max-width: 768px) {
+    .product-grid { grid-template-columns: 1fr; }
+  }
+  .product-card {
+    background: var(--bg-light);
+    border-radius: 16px;
+    border: 1px solid rgba(0,0,0,0.05);
+    padding: 30px;
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 24px;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+    transition: all 0.3s ease;
+  }
+  .product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+    border-color: var(--gold);
+  }
+  .product-book-visual {
+    aspect-ratio: 3/4.3;
+    border-radius: 4px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: -8px 12px 25px rgba(0,0,0,0.3);
+    color: #FFFFFF;
+  }
+  .product-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+  }
+  .product-name {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--navy-dark);
+    margin-bottom: 8px;
+  }
+  .product-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 15px;
+  }
+  .product-price {
+    margin-bottom: 20px;
+  }
+  .prod-price-old {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    text-decoration: line-through;
+    color: var(--text-muted);
+    margin-right: 8px;
+  }
+  .prod-price-new {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--crimson);
+  }
+
+  /* Cart Controls inside Product Card */
+  .cart-control-wrapper {
+    margin-top: auto;
+  }
+  .qty-selector {
+    display: none;
+    align-items: center;
+    background: var(--navy-dark);
+    border-radius: 8px;
+    padding: 6px;
+    width: fit-content;
+    gap: 15px;
+  }
+  .qty-btn {
+    background: var(--navy-light);
+    color: #FFFFFF;
+    border: none;
+    width: 32px; height: 32px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+  .qty-btn:hover { background: var(--gold); color: var(--navy-dark); }
+  .qty-val {
+    color: #FFFFFF;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 16px;
+    min-width: 20px;
+    text-align: center;
+  }
+
+  /* ===================== BENEFITS SECTION ===================== */
+  .benefits {
+    padding: 90px 0;
+    background: var(--bg-light);
+  }
+  .benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+  @media (max-width: 991px) {
+    .benefit-grid { grid-template-columns: 1fr; }
+  }
+  .benefit-card {
+    background: var(--white);
+    padding: 35px 25px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(10, 17, 40, 0.03);
+    border: 1px solid rgba(0,0,0,0.03);
+    transition: all 0.3s ease;
+  }
+  .benefit-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(10, 17, 40, 0.08);
+    border-color: var(--gold);
+  }
+  .benefit-icon {
+    width: 50px; height: 50px;
+    background: rgba(212, 175, 55, 0.15);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    color: var(--crimson);
+  }
+  .benefit-title {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--navy-dark);
+    margin-bottom: 12px;
+  }
+  .benefit-text {
+    font-size: 15px;
+    color: var(--text-muted);
+  }
+
+  /* ===================== CHECKOUT CONTAINER ===================== */
+  .order-section {
+    padding: 90px 0;
+    background: linear-gradient(180deg, var(--white) 0%, var(--bg-light) 100%);
+  }
+  .order-container {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 50px;
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.06);
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.05);
+  }
+  @media (max-width: 991px) {
+    .order-container { grid-template-columns: 1fr; }
+  }
+  
+  /* Dynamic Shopping Cart Summary Side */
+  .order-info {
+    background: var(--navy-dark);
+    color: #FFFFFF;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .cart-header h3 {
+    font-family: var(--font-display);
+    font-size: 28px;
+    margin-bottom: 10px;
+    color: var(--white);
+  }
+  .cart-empty-msg {
+    color: rgba(255,255,255,0.6);
+    font-size: 15px;
+    margin-top: 30px;
+    text-align: center;
+    padding: 40px 20px;
+    border: 2px dashed rgba(255,255,255,0.15);
+    border-radius: 8px;
+  }
+  .cart-items-list {
+    margin-top: 25px;
+    max-height: 280px;
+    overflow-y: auto;
+    padding-right: 10px;
+  }
+  .cart-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .cart-item-info {
+    display: flex;
+    flex-direction: column;
+  }
+  .cart-item-name {
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .cart-item-qty {
+    font-size: 12px;
+    color: var(--gold-light);
+    font-family: var(--font-mono);
+  }
+  .cart-item-subtotal {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .cart-total-box {
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 4px solid var(--gold);
+    margin-top: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .total-label {
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .total-price {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--gold-light);
+  }
+
+  /* Form Styling */
+  .order-form-container {
+    padding: 50px;
+  }
+  .form-title {
+    font-family: var(--font-display);
+    font-size: 24px;
+    margin-bottom: 25px;
+    color: var(--navy-dark);
+  }
+  .form-group {
+    margin-bottom: 20px;
+  }
+  .form-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: var(--navy-mid);
+  }
+  .form-control {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #E2E8F0;
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    transition: all 0.3s;
+    background: #F8FAFC;
+  }
+  .form-control:focus {
+    outline: none;
+    border-color: var(--navy-light);
+    background: #FFFFFF;
+    box-shadow: 0 0 0 4px rgba(58, 80, 107, 0.1);
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+
+  /* ===================== FAQ SECTION ===================== */
+  .faq {
+    padding: 90px 0;
+    background: var(--white);
+  }
+  .faq-container {
+    max-width: 750px;
+    margin: 0 auto;
+  }
+  .faq-item {
+    background: var(--bg-light);
+    border-radius: 8px;
+    margin-bottom: 15px;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.03);
+  }
+  .faq-q {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 20px;
+    font-family: var(--font-body);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--navy-dark);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+  }
+  .faq-icon {
+    font-family: var(--font-mono);
+    color: var(--crimson);
+    font-size: 22px;
+    transition: transform 0.3s;
+  }
+  .faq-item.active .faq-icon {
+    transform: rotate(45deg);
+  }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+    padding: 0 20px;
+    color: var(--text-muted);
+    font-size: 15px;
+  }
+  .faq-item.active .faq-a {
+    max-height: 200px;
+    padding-bottom: 20px;
+  }
+
+  /* ===================== FLOATING WHATSAPP BUTTON ===================== */
+  .floating-wp {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--whatsapp-green);
+    color: #FFFFFF;
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+    z-index: 9999;
+    text-decoration: none;
+    transition: transform 0.3s;
+    animation: wpPulse 2s infinite;
+  }
+  .floating-wp:hover {
+    transform: scale(1.1);
+  }
+  
+  @keyframes wpPulse {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+  }
+
+  /* Sticky Cart Bar for Mobile/General UX */
+  .floating-cart-badge {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    background: var(--navy-dark);
+    color: var(--gold-light);
+    border: 2px solid var(--gold);
+    padding: 12px 20px;
+    border-radius: 30px;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    z-index: 999;
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  /* ===================== FOOTER ===================== */
+  footer {
+    background: var(--navy-dark);
+    color: rgba(255, 255, 255, 0.7);
+    padding: 60px 0;
+    text-align: center;
+    border-top: 5px solid var(--gold);
+  }
+  footer .brand {
+    font-family: var(--font-display);
+    color: var(--white);
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HERO SECTION ============ -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="hero-eyebrow">একাডেমিক বুক সিরিজ</span>
+      <h1 class="hero-title">সহজে বোঝার দারুণ উপায়<br><em>মূলনীতি</em> বুক সিরিজ</h1>
+      <p class="hero-sub">
+        কঠিন একাডেমিক বিষয়গুলোকে সহজ ও সাবলীল ভাষায় মুখস্থ ছাড়াই আয়ত্ত করতে তৈরি করা হয়েছে ৪টি ভিন্ন বিষয়ের পূর্ণাঙ্গ গাইড সিরিজ।
+      </p>
+
+      <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+        <a class="btn btn-secondary" href="#products">আমাদের বইগুলো দেখুন</a>
+        <a class="btn btn-ghost" href="#order-form-container">সরাসরি অর্ডার করুন</a>
+      </div>
+    </div>
+
+    <div class="book-stack">
+      <div class="stacked-book book-physics">
+        <div class="book-title-mini">মূলনীতি<br><span style="font-size:12px; font-weight:normal; opacity:0.8;">পদার্থবিজ্ঞান</span></div>
+        <span style="font-size:11px; color:var(--gold);">ড. রফিকুল ইসলাম</span>
+      </div>
+      <div class="stacked-book book-math">
+        <div class="book-title-mini">মূলনীতি<br><span style="font-size:12px; font-weight:normal; opacity:0.8;">উচ্চতর গণিত</span></div>
+        <span style="font-size:11px; color:var(--gold);">ড. রফিকুল ইসলাম</span>
+      </div>
+      <div class="stacked-book book-chemistry">
+        <div class="book-title-mini">মূলনীতি<br><span style="font-size:12px; font-weight:normal; opacity:0.8;">রসায়ন বিজ্ঞান</span></div>
+        <span style="font-size:11px; color:var(--gold);">ড. রফিকুল ইসলাম</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ PRODUCTS GRID SECTION ============ -->
+<section class="products-section" id="products">
+  <div class="wrap">
+    <div class="section-header">
+      <span class="section-label">বুক কালেকশন</span>
+      <h2 class="section-title">আপনার প্রয়োজনীয় বইটি কার্টে যোগ করুন</h2>
+    </div>
+
+    <div class="product-grid">
+      
+      <!-- Book 1 -->
+      <div class="product-card" id="prod-card-1">
+        <div class="product-book-visual" style="background: linear-gradient(135deg, #1D3557 0%, #102035 100%);">
+          <span style="font-size: 11px; font-family: var(--font-mono); color: var(--gold);">PHYSICS</span>
+          <div style="font-family: var(--font-display); font-weight: 700; font-size: 18px;">মূলনীতি<br><span style="font-size:12px; font-weight:normal; opacity:0.8;">পদার্থবিজ্ঞান</span></div>
+          <span style="font-size: 10px; opacity:0.7;">ড. রফিকুল ইসলাম</span>
+        </div>
+        <div class="product-details">
+          <div>
+            <h3 class="product-name">পদার্থবিজ্ঞান গাইড</h3>
+            <p class="product-desc">সহজ চিত্র এবং ধাপে ধাপে গাণিতিক সমস্যা সমাধানের আধুনিক টেকনিক সংবলিত বই।</p>
+          </div>
+          <div class="product-price">
+            <span class="prod-price-old">৳৭০০</span>
+            <span class="prod-price-new">৳৪৯০</span>
+          </div>
+          <div class="cart-control-wrapper">
+            <button class="btn btn-secondary" style="width: 100%;" onclick="addToCart(1)" id="add-btn-1">কার্টে যোগ করুন</button>
+            <div class="qty-selector" id="qty-sel-1">
+              <button class="qty-btn" onclick="updateQty(1, -1)">-</button>
+              <span class="qty-val" id="qty-val-1">0</span>
+              <button class="qty-btn" onclick="updateQty(1, 1)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Book 2 -->
+      <div class="product-card" id="prod-card-2">
+        <div class="product-book-visual" style="background: linear-gradient(135deg, #064E3B 0%, #022C22 100%);">
+          <span style="font-size: 11px; font-family: var(--font-mono); color: var(--gold);">CHEMISTRY</span>
+          <div style="font-family: var(--font-display); font-weight: 700; font-size: 18px;">মূলনীতি<br><span style="font-size:12px; font-weight:normal; opacity:0.8;">রসায়ন বিজ্ঞান</span></div>
+          <span style="font-size: 10px; opacity:0.7;">ড. রফিকুল ইসলাম</span>
+        </div>
+        <div class="product-details">
+          <div>
+            <h3 class="product-name">রসায়ন বিজ্ঞান গাইড</h3>
+            <p class="product-desc">জটিল বিক্রিয়া সহজ ছকে বোঝার এবং মনে রাখার দারুণ সব শর্টকাট মেথড নিয়ে এই গাইড।</p>
+          </div>
+          <div class="product-price">
+            <span class="prod-price-old">৳৬৫০</span>
+            <span class="prod-price-new">৳৪৫০</span>
+          </div>
+          <div class="cart-control-wrapper">
+            <button class="btn btn-secondary" style="width: 100%;" onclick="addToCart(2)" id="add-btn-2">কার্টে যোগ করুন</button>
+            <div class="qty-selector" id="qty-sel-2">
+              <button class="qty-btn" onclick="updateQty(2, -1)">-</button>
+              <span class="qty-val" id="qty-val-2">0</span>
+              <button class="qty-btn" onclick="updateQty(2, 1)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Book 3 -->
+      <div class="product-card" id="prod-card-3">
+        <div class="product-book-visual" style="background: linear-gradient(135deg, #5B21B6 0%, #3B0764 100%);">
+          <span style="font-size: 11px; font-family: var(--font-mono); color: var(--gold);">MATHEMATICS</span>
+          <div style="font-family: var(--font-display); font-weight: 700; font-size: 18px;">মূলনীতি<br><span style="font-size:12px; font-weight:normal; opacity:0.8;">উচ্চতর গণিত</span></div>
+          <span style="font-size: 10px; opacity:0.7;">ড. রফিকুল ইসলাম</span>
+        </div>
+        <div class="product-details">
+          <div>
+            <h3 class="product-name">উচ্চতর গণিত হ্যাকস</h3>
+            <p class="product-desc">ভিন্নধর্মী সূত্রাবলি মুখস্থ করা ছাড়া সমাধান করার সহজ লজিক্যাল গাইড।</p>
+          </div>
+          <div class="product-price">
+            <span class="prod-price-old">৳৬৮০</span>
+            <span class="prod-price-new">৳৪৮০</span>
+          </div>
+          <div class="cart-control-wrapper">
+            <button class="btn btn-secondary" style="width: 100%;" onclick="addToCart(3)" id="add-btn-3">কার্টে যোগ করুন</button>
+            <div class="qty-selector" id="qty-sel-3">
+              <button class="qty-btn" onclick="updateQty(3, -1)">-</button>
+              <span class="qty-val" id="qty-val-3">0</span>
+              <button class="qty-btn" onclick="updateQty(3, 1)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Book 4 -->
+      <div class="product-card" id="prod-card-4">
+        <div class="product-book-visual" style="background: linear-gradient(135deg, #7A1C1C 0%, #4C0E0E 100%);">
+          <span style="font-size: 11px; font-family: var(--font-mono); color: var(--gold);">BIOLOGY</span>
+          <div style="font-family: var(--font-display); font-weight: 700; font-size: 18px;">মূলনীতি<br><span style="font-size:12px; font-weight:normal; opacity:0.8;">জীববিজ্ঞান</span></div>
+          <span style="font-size: 10px; opacity:0.7;">ড. রফিকুল ইসলাম</span>
+        </div>
+        <div class="product-details">
+          <div>
+            <h3 class="product-name">জীববিজ্ঞান গাইড</h3>
+            <p class="product-desc">সুন্দর ডায়াগ্রাম, গুরুত্বপূর্ণ পয়েন্ট এবং বিগত সালের প্রশ্ন উত্তর বিশ্লেষণ সহ গাইড বুক।</p>
+          </div>
+          <div class="product-price">
+            <span class="prod-price-old">৳৬৬০</span>
+            <span class="prod-price-new">৳৪৭০</span>
+          </div>
+          <div class="cart-control-wrapper">
+            <button class="btn btn-secondary" style="width: 100%;" onclick="addToCart(4)" id="add-btn-4">কার্টে যোগ করুন</button>
+            <div class="qty-selector" id="qty-sel-4">
+              <button class="qty-btn" onclick="updateQty(4, -1)">-</button>
+              <span class="qty-val" id="qty-val-4">0</span>
+              <button class="qty-btn" onclick="updateQty(4, 1)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ BENEFITS SECTION ============ -->
+<section class="benefits">
+  <div class="wrap">
+    <div class="section-header">
+      <span class="section-label">বইয়ের বৈশিষ্ট্য</span>
+      <h2 class="section-title">কেন আমাদের একাডেমিক বইগুলো অনন্য?</h2>
+    </div>
+
+    <div class="benefit-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3 class="benefit-title">সহজ ভাষায় ব্যাখ্যা</h3>
+        <p class="benefit-text">কোনো জটিল পরিভাষা ছাড়াই একদম সহজ ও সাবলীল ভাষায় প্রতিটি বিষয় সুন্দরভাবে আলোচনা করা হয়েছে।</p>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </div>
+        <h3 class="benefit-title">প্রশ্ন-উত্তর ও সমাধান</h3>
+        <p class="benefit-text">পরীক্ষায় কমন উপযোগী গুরুত্বপূর্ণ প্রশ্ন এবং সেগুলোর নির্ভুল ও সহজ সমাধান প্রতিটি অধ্যায়ে যুক্ত করা হয়েছে।</p>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3 class="benefit-title">রিভিশন গাইড</h3>
+        <p class="benefit-text">পরীক্ষার আগের রাতে দ্রুত রিভিশন দেওয়ার জন্য অধ্যায়ের শেষে এক পৃষ্ঠার চমৎকার সংক্ষিপ্ত শিট দেওয়া রয়েছে।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHECKOUT & ORDER FORM SECTION ============ -->
+<section class="order-section" id="order-form-container">
+  <div class="wrap">
+    <div class="section-header">
+      <span class="section-label">অর্ডার প্রসেস</span>
+      <h2 class="section-title">কার্ট ও ডেলিভারি তথ্য ফর্ম</h2>
+    </div>
+
+    <div class="order-container">
+      
+      <!-- Interactive Shopping Cart Side -->
+      <div class="order-info">
+        <div class="cart-header">
+          <h3>আপনার শপিং কার্ট</h3>
+          <p style="opacity: 0.8; font-size:14px;">আপনি যে বইগুলো সিলেক্ট করেছেন তা নিচে দেখা যাচ্ছে।</p>
+        </div>
+
+        <div class="cart-empty-msg" id="empty-cart-message">
+          আপনার কার্ট বর্তমানে খালি আছে। ওপরের বুক কালেকশন থেকে অন্তত ১টি বই কার্টে যোগ করুন।
+        </div>
+
+        <div class="cart-items-list" id="cart-items-container" style="display: none;">
+          <!-- Cart items injected via JavaScript -->
+        </div>
+        
+        <div class="cart-total-box">
+          <span class="total-label">সর্বমোট মূল্য:</span>
+          <span class="total-price" id="cart-total-price">৳০</span>
+        </div>
+        
+        <div style="margin-top: 25px;">
+          <ul class="order-bullets" style="margin-bottom:0; font-size:14px; opacity:0.8;">
+            <li>সারাদেশে ক্যাশ অন ডেলিভারি (হাতে পেয়ে টাকা দিন)</li>
+            <li>৩-৫ কর্মদিবসের মধ্যে দ্রুত ডেলিভারি</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Shipping Information Form -->
+      <div class="order-form-container">
+        <h3 class="form-title">ডেলিভারির জন্য আপনার তথ্য দিন</h3>
+        <form onsubmit="sendOrderToWhatsApp(event)">
+          <div class="form-group">
+            <label class="form-label" for="cust-name">আপনার নাম *</label>
+            <input class="form-control" type="text" id="cust-name" required placeholder="যেমন: আরিফুর রহমান">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="cust-phone">মোবাইল নম্বর *</label>
+            <input class="form-control" type="tel" id="cust-phone" required placeholder="যেমন: 01XXXXXXXXX">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="cust-address">পূর্ণাঙ্গ ঠিকানা *</label>
+            <input class="form-control" type="text" id="cust-address" required placeholder="যেমন: বাসা নং, রোড নং, এলাকার নাম">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="cust-thana">থানা *</label>
+              <input class="form-control" type="text" id="cust-thana" required placeholder="যেমন: ধানমন্ডি">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cust-district">জেলা *</label>
+              <input class="form-control" type="text" id="cust-district" required placeholder="যেমন: ঢাকা">
+            </div>
+          </div>
+
+          <button class="btn btn-secondary" style="width: 100%; margin-top: 15px;" type="submit">
+            অর্ডার নিশ্চিত করতে সাবমিট করুন
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ SECTION ============ -->
+<section class="faq">
+  <div class="wrap">
+    <div class="section-header">
+      <span class="section-label">জিজ্ঞাসা</span>
+      <h2 class="section-title">সচরাচর প্রশ্ন ও উত্তর</h2>
+    </div>
+
+    <div class="faq-container">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ডেলিভারি চার্জ কত এবং কীভাবে পেমেন্ট করব?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          সারাদেশে ক্যাশ অন ডেলিভারি (Cash on Delivery) সুবিধা রয়েছে। অর্থাৎ, বই হাতে পাওয়ার পর ডেলিভারি ম্যানের কাছে টাকা পরিশোধ করতে পারবেন। ডেলিভারি চার্জ অর্ডারের সময় জানিয়ে দেওয়া হবে।
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          অর্ডার করার কতদিনের মধ্যে বই পাবো?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          সাধারণত ঢাকা সিটির ভেতরে ২৪ থেকে ৪৮ ঘণ্টার মধ্যে এবং ঢাকা সিটির বাইরে দেশের যেকোনো প্রান্তে ৩ থেকে ৫ কর্মদিবসের মধ্যে বই ডেলিভারি করা হয়।
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          বইয়ের ছেঁড়া বা প্রিন্টিংয়ে সমস্যা থাকলে কী করব?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          বই পাওয়ার পর যদি কোনো পৃষ্ঠায় প্রিন্টিং বা বাঁধাইয়ে বড় ধরনের ত্রুটি দেখতে পান, আমাদের ৭ দিনের মধ্যে জানালে আমরা সম্পূর্ণ ফ্রিতে আপনাকে নতুন কপি পাঠিয়ে দেবো।
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="brand">মূলনীতি বুক সিরিজ</div>
+    <p>একাডেমিক প্রকাশনী — মানসম্মত শিক্ষা সহায়িকা</p>
+    <p style="margin-top: 20px; font-size: 13px; opacity: 0.5;">© ২০২৬ সর্বস্বত্ব সংরক্ষিত</p>
+  </div>
+</footer>
+
+<!-- ============ FLOATING WHATSAPP BUTTON ============ -->
+<!-- TODO: 8801XXXXXXXXX এর জায়গায় আপনার নিজের হোয়াটসঅ্যাপ নম্বরটি বসিয়ে দিন -->
+<a class="floating-wp" href="https://wa.me/8801XXXXXXXXX?text=আসসালামু%20আলাইকুম%2C%20আমি%20আপনাদের%20বইগুলো%20সম্পর্কে%20জানতে%20চাই।" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+<i class="fa-brands fa-whatsapp" style="font-size: 32px; color: #FFFFFF;"></i>
+</a>
+
+<!-- Sticky Floating Cart Indicator for Mobile / scrolls to cart -->
+<a class="floating-cart-badge" href="#order-form-container" id="sticky-cart-bar">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+  <span>কার্ট: <span id="cart-item-count">0</span>টি বই</span>
+</a>
+
+<script>
+  // Book Data Configuration
+  const books = [
+    { id: 1, name: "পদার্থবিজ্ঞান গাইড", price: 490 },
+    { id: 2, name: "রসায়ন বিজ্ঞান গাইড", price: 450 },
+    { id: 3, name: "উচ্চতর গণিত হ্যাকস", price: 480 },
+    { id: 4, name: "জীববিজ্ঞান গাইড", price: 470 }
+  ];
+
+  // Cart State Management
+  let cart = {};
+
+  function addToCart(id) {
+    // Set initial quantity to 1
+    cart[id] = 1;
+    
+    // Toggle visual buttons
+    document.getElementById(`add-btn-${id}`).style.display = 'none';
+    document.getElementById(`qty-sel-${id}`).style.display = 'flex';
+    document.getElementById(`qty-val-${id}`).textContent = '1';
+    
+    updateCartDisplay();
+  }
+
+  function updateQty(id, change) {
+    if (!cart[id]) return;
+
+    const newQty = cart[id] + change;
+    
+    if (newPageQtyCheck(id, newQty)) {
+      cart[id] = newQty;
+      document.getElementById(`qty-val-${id}`).textContent = newQty;
+    } else {
+      // Remove from cart if quantity falls to 0
+      delete cart[id];
+      document.getElementById(`qty-sel-${id}`).style.display = 'none';
+      document.getElementById(`add-btn-${id}`).style.display = 'block';
+    }
+    
+    updateCartDisplay();
+  }
+
+  function newPageQtyCheck(id, qty) {
+    return qty > 0;
+  }
+
+  function updateCartDisplay() {
+    const cartContainer = document.getElementById('cart-items-container');
+    const emptyMsg = document.getElementById('empty-cart-message');
+    const totalPriceEl = document.getElementById('cart-total-price');
+    const floatingCart = document.getElementById('sticky-cart-bar');
+    const cartItemCount = document.getElementById('cart-item-count');
+
+    const cartKeys = Object.keys(cart);
+    
+    let total = 0;
+    let totalItems = 0;
+    cartContainer.innerHTML = '';
+
+    if (cartKeys.length === 0) {
+      emptyMsg.style.display = 'block';
+      cartContainer.style.display = 'none';
+      totalPriceEl.textContent = '৳০';
+      floatingCart.style.display = 'none';
+      return;
+    }
+
+    emptyMsg.style.display = 'none';
+    cartContainer.style.display = 'block';
+
+    cartKeys.forEach(id => {
+      const book = books.find(b => b.id == id);
+      const qty = cart[id];
+      const subtotal = book.price * qty;
+      total += subtotal;
+      totalItems += qty;
+
+      // Injects HTML dynamically into cart side container
+      const itemRow = document.createElement('div');
+      itemRow.className = 'cart-item-row';
+      itemRow.innerHTML = `
+        <div class="cart-item-info">
+          <span class="cart-item-name">${book.name}</span>
+          <span class="cart-item-qty">${qty} কপি × ৳${book.price}</span>
+        </div>
+        <span class="cart-item-subtotal">৳${subtotal}</span>
+      `;
+      cartContainer.appendChild(itemRow);
+    });
+
+    // Update Totals
+    totalPriceEl.textContent = `৳${total}`;
+    
+    // Manage floating badge at the bottom-left
+    if (totalItems > 0) {
+      floatingCart.style.display = 'flex';
+      cartItemCount.textContent = totalItems;
+    } else {
+      floatingCart.style.display = 'none';
+    }
+  }
+
+  // FAQ Accordion Logic
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isActive = item.classList.contains('active');
+    
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+    
+    if (!isActive) {
+      item.classList.add('active');
+    }
+  }
+
+  // WhatsApp Order Submission Logic for Multiple Products
+  function sendOrderToWhatsApp(event) {
+    event.preventDefault();
+
+    // Check if cart is empty
+    const cartKeys = Object.keys(cart);
+    if (cartKeys.length === 0) {
+      alert("অনুগ্রহ করে বুক কালেকশন থেকে অন্তত ১টি বই কার্টে যোগ করুন!");
+      return;
+    }
+
+    const name = document.getElementById('cust-name').value;
+    const phone = document.getElementById('cust-phone').value;
+    const address = document.getElementById('cust-address').value;
+    const thana = document.getElementById('cust-thana').value;
+    const district = document.getElementById('cust-district').value;
+    
+    // TODO: 8801XXXXXXXXX এর জায়গায় আপনার নিজের মোবাইল নম্বরটি বসান (অবশ্যই কান্ট্রি কোড 88 সহ)
+    const myWpNumber = "8801610877031";
+
+    // Format books selected for order list text
+    let booksListText = "";
+    let grandTotal = 0;
+    cartKeys.forEach(id => {
+      const book = books.find(b => b.id == id);
+      const qty = cart[id];
+      const subtotal = book.price * qty;
+      grandTotal += subtotal;
+      booksListText += `📖 *${book.name}* (${qty} কপি) — ৳${subtotal}\n`;
+    });
+
+    // মেসেজের ফরম্যাট তৈরি করুন
+    const textMessage = `আসসালামু আলাইকুম, আমি একাডেমিক বুক সিরিজ থেকে নিচের বইগুলো অর্ডার করতে চাই।\n\n` +
+                        `🛒 *অর্ডারকৃত বইসমূহ:*\n` +
+                        `-----------------------\n` +
+                        `${booksListText}` +
+                        `💵 *সর্বমোট মূল্য:* ৳${grandTotal}\n` +
+                        `-----------------------\n\n` +
+                        `📦 *ডেলিভারি তথ্য:*\n` +
+                        `👤 *নাম:* ${name}\n` +
+                        `📞 *মোবাইল:* ${phone}\n` +
+                        `🏠 *ঠিকানা:* ${address}\n` +
+                        `📍 *থানা:* ${thana}\n` +
+                        `🗺️ *জেলা:* ${district}\n` +
+                        `-----------------------\n\n` +
+                        `অনুগ্রহ করে আমার অর্ডারটি কনফার্ম করুন। ধন্যবাদ!`;
+
+    // হোয়াটসঅ্যাপ লিংক তৈরি
+    const encodedMessage = encodeURIComponent(textMessage);
+    const whatsappUrl = `https://wa.me/${myWpNumber}?text=${encodedMessage}`;
+
+    // নতুন ট্যাবে হোয়াটসঅ্যাপ ওপেন করা
+    window.open(whatsappUrl, '_blank');
+  }
+</script>
+
+</body>
+</html>
