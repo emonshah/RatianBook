@@ -24,6 +24,7 @@
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   html{scroll-behavior:smooth;}
+  html,body{overflow-x:hidden;}
   body{
     font-family:'Hind Siliguri','Poppins',sans-serif;
     color:var(--ink);
@@ -215,6 +216,9 @@
     text-decoration:none;transition:transform .25s, box-shadow .25s;
   }
   .wa-float:hover{transform:scale(1.1);box-shadow:0 10px 32px rgba(37,211,102,.5);color:#fff;}
+  @media(max-width:600px){
+    .wa-float{bottom:24px;right:12px;width:44px;height:44px;font-size:22px;}
+  }
   .wa-float .pulse{
     position:absolute;inset:0;border-radius:50%;
     animation:wa-pulse 2s infinite;
@@ -473,13 +477,20 @@
     .step-line{display:none;}
     .hero-grid{grid-template-columns:1fr;}
   }
-  @media(max-width:900px){
+@media(max-width:900px){
     .combo-grid{grid-template-columns:1fr;}
     .combo-card-top img{height:160px;}
     .cats{grid-template-columns:1fr;}
     .container{padding:0 16px;}
     .books-grid{grid-template-columns:repeat(2,1fr);gap:14px;}
-
+    .stage{height:280px;}
+    .hero-covers{max-width:240px;gap:10px;}
+    .hero-cover:nth-child(2){transform:translateY(8px);}
+    .hero-cover:nth-child(3){transform:translateY(-8px);}
+    .hero-cover:nth-child(4){transform:translateY(8px);}
+    section{padding:50px 0;}
+    .nav-actions{display:flex;gap:10px;}
+    .btn-order{display:none;}
   }
 @media(max-width:600px){
      .books-grid{grid-template-columns:repeat(2,1fr);gap:10px;}
@@ -487,11 +498,22 @@
      .hero h1{font-size:28px;}
      .why-grid{grid-template-columns:1fr;}
      .search-row{max-width:100%;}
+     .cover-wrap{padding:12px 14px 0;}
+     .cover-wrap img{width:100%;}
+     .card-body{padding:10px 12px 14px;}
+     .book-card .name{font-size:13px;}
+     .book-card .price .cur{font-size:15px;}
+     .btn-cart{padding:7px 0;font-size:11px;}
    }
    .fly-to-cart{position:fixed;z-index:9999;pointer-events:none;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:all .5s cubic-bezier(.2,.8,.3,1);opacity:1;}
    @keyframes flyToCart{0%{opacity:1;transform:scale(1);}100%{opacity:0;transform:scale(.3) translateY(-60px);}}
-   @keyframes cartBounce{0%,100%{transform:scale(1);}50%{transform:scale(1.3);}}
-   .cart-bounce{animation:cartBounce .4s ease;}
+@keyframes cartBounce{0%,100%{transform:scale(1);}50%{transform:scale(1.3);}}
+  .cart-bounce{animation:cartBounce .4s ease;}
+  /* ---------- SCROLL ANIMATIONS ---------- */
+  .anim-fade-up{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease;}
+  .anim-fade-up.visible{opacity:1;transform:translateY(0);}
+  .anim-img{opacity:0;transform:scale(.95);transition:opacity .5s ease,transform .5s ease;}
+  .anim-img.visible{opacity:1;transform:scale(1);}
  </style>
 <script>document.write('<script src="books.js?v='+new Date().getTime()+'"><\/script><script src="combos.js?v='+new Date().getTime()+'"><\/script>');</script>
 </head>
@@ -550,13 +572,13 @@
       </div>
     </div>
 
-    <div class="stage">
+    <div class="stage anim-fade-up">
       <div class="stage-blob"></div>
       <div class="hero-covers">
-        <div class="hero-cover"><img src="books/book-1.jpeg" alt="Book" loading="lazy"></div>
-        <div class="hero-cover"><img src="books/book-2.jpeg" alt="Book" loading="lazy"></div>
-        <div class="hero-cover"><img src="books/book-3.jpeg" alt="Book" loading="lazy"></div>
-        <div class="hero-cover"><img src="books/book-4.png" alt="Book" loading="lazy"></div>
+        <div class="hero-cover"><img src="books/book-1.jpeg" alt="Book" class="anim-img"></div>
+        <div class="hero-cover"><img src="books/book-2.jpeg" alt="Book" class="anim-img"></div>
+        <div class="hero-cover"><img src="books/book-3.jpeg" alt="Book" class="anim-img"></div>
+        <div class="hero-cover"><img src="books/book-4.png" alt="Book" class="anim-img"></div>
       </div>
     </div>
   </div>
@@ -565,11 +587,11 @@
 <!-- TRUST STRIP -->
 <section class="trust">
   <div class="container">
-    <div class="trust-item"><span class="ic"><i class="fas fa-shield-halved"></i></span><div><div class="t1">১০০% অরিজিনাল বই</div><div class="t2">নির্ভরযোগ্য ও বিশ্বস্ত</div></div></div>
-    <div class="trust-item"><span class="ic"><i class="fas fa-check"></i></span><div><div class="t1">সেরা মানের বই</div><div class="t2">প্রিমিয়াম ও আপডেটেড</div></div></div>
-    <div class="trust-item accent"><span class="ic"><i class="fas fa-truck"></i></span><div><div class="t1">হোম ডেলিভারি</div><div class="t2">সারা বাংলাদেশে</div></div></div>
-    <div class="trust-item accent"><span class="ic"><i class="fas fa-bangladeshi-taka-sign"></i></span><div><div class="t1">ক্যাশ অন ডেলিভারি</div><div class="t2">চেক করে টাকা দিন</div></div></div>
-    <div class="trust-item accent"><span class="ic"><i class="fas fa-graduation-cap"></i></span><div><div class="t1">শিক্ষার্থীদের আস্থা</div><div class="t2">হাজারো খুশি শিক্ষার্থী</div></div></div>
+    <div class="trust-item anim-fade-up"><span class="ic"><i class="fas fa-shield-halved"></i></span><div><div class="t1">১০০% অরিজিনাল বই</div><div class="t2">নির্ভরযোগ্য ও বিশ্বস্ত</div></div></div>
+    <div class="trust-item anim-fade-up"><span class="ic"><i class="fas fa-check"></i></span><div><div class="t1">সেরা মানের বই</div><div class="t2">প্রিমিয়াম ও আপডেটেড</div></div></div>
+    <div class="trust-item accent anim-fade-up"><span class="ic"><i class="fas fa-truck"></i></span><div><div class="t1">হোম ডেলিভারি</div><div class="t2">সারা বাংলাদেশে</div></div></div>
+    <div class="trust-item accent anim-fade-up"><span class="ic"><i class="fas fa-bangladeshi-taka-sign"></i></span><div><div class="t1">ক্যাশ অন ডেলিভারি</div><div class="t2">চেক করে টাকা দিন</div></div></div>
+    <div class="trust-item accent anim-fade-up"><span class="ic"><i class="fas fa-graduation-cap"></i></span><div><div class="t1">শিক্ষার্থীদের আস্থা</div><div class="t2">হাজারো খুশি শিক্ষার্থী</div></div></div>
   </div>
 </section>
 
@@ -582,7 +604,7 @@
       <p>মেডিকেল, ভার্সিটি ও ইঞ্জিনিয়ারিং ভর্তি পরীক্ষার জন্য প্রস্তুতকৃত সম্পূর্ণ বই কালেকশন।</p>
     </div>
     <div class="cats">
-      <div class="cat-card">
+      <div class="cat-card anim-fade-up">
         <div class="cat-card-top">
           <div class="ic-wrap"><i class="fas fa-stethoscope"></i></div>
           <div class="cat-label">
@@ -595,7 +617,7 @@
           <a class="explore" href="#"><i class="fas fa-arrow-right"></i> বিস্তারিত দেখুন</a>
         </div>
       </div>
-      <div class="cat-card">
+      <div class="cat-card anim-fade-up">
         <div class="cat-card-top">
           <div class="ic-wrap"><i class="fas fa-gear"></i></div>
           <div class="cat-label">
@@ -608,7 +630,7 @@
           <a class="explore" href="#"><i class="fas fa-arrow-right"></i> বিস্তারিত দেখুন</a>
         </div>
       </div>
-      <div class="cat-card">
+      <div class="cat-card anim-fade-up">
         <div class="cat-card-top">
           <div class="ic-wrap"><i class="fas fa-graduation-cap"></i></div>
           <div class="cat-label">
@@ -664,10 +686,10 @@
       <p>৪৫ বছর ধরে শিক্ষার্থীদের পাশে থেকে গড়ে তোলা বিশ্বাস।</p>
     </div>
     <div class="why-grid">
-      <div class="why-card"><div class="ic"><i class="fas fa-shield-halved"></i></div><h4>১০০% অরিজিনাল বই</h4><p>প্রতিটি বই সরাসরি প্রকাশক থেকে সংগ্রহ করা, কোনো নকল নয়।</p></div>
-      <div class="why-card"><div class="ic"><i class="fas fa-rotate"></i></div><h4>আপডেটেড সিলেবাস</h4><p>প্রতি বছর নতুন প্রশ্নপত্র ও সিলেবাস অনুযায়ী কনটেন্ট আপডেট।</p></div>
-      <div class="why-card"><div class="ic"><i class="fas fa-truck"></i></div><h4>দ্রুত হোম ডেলিভারি</h4><p>সারা বাংলাদেশে ২-৪ কার্যদিবসের মধ্যে বই পৌঁছে যাবে।</p></div>
-      <div class="why-card"><div class="ic"><i class="fas fa-comment"></i></div><h4>ডেডিকেটেড সাপোর্ট</h4><p>অর্ডার নিয়ে যেকোনো প্রশ্নে ফোন বা হোয়াটসঅ্যাপে সরাসরি সহায়তা।</p></div>
+      <div class="why-card anim-fade-up"><div class="ic"><i class="fas fa-shield-halved"></i></div><h4>১০০% অরিজিনাল বই</h4><p>প্রতিটি বই সরাসরি প্রকাশক থেকে সংগ্রহ করা, কোনো নকল নয়।</p></div>
+      <div class="why-card anim-fade-up"><div class="ic"><i class="fas fa-rotate"></i></div><h4>আপডেটেড সিলেবাস</h4><p>প্রতি বছর নতুন প্রশ্নপত্র ও সিলেবাস অনুযায়ী কনটেন্ট আপডেট।</p></div>
+      <div class="why-card anim-fade-up"><div class="ic"><i class="fas fa-truck"></i></div><h4>দ্রুত হোম ডেলিভারি</h4><p>সারা বাংলাদেশে ২-৪ কার্যদিবসের মধ্যে বই পৌঁছে যাবে।</p></div>
+      <div class="why-card anim-fade-up"><div class="ic"><i class="fas fa-comment"></i></div><h4>ডেডিকেটেড সাপোর্ট</h4><p>অর্ডার নিয়ে যেকোনো প্রশ্নে ফোন বা হোয়াটসঅ্যাপে সরাসরি সহায়তা।</p></div>
     </div>
   </div>
 </section>
@@ -681,13 +703,13 @@
       <p>হাজারো শিক্ষার্থী রেক্সোরার বই পড়ে তাদের প্রস্তুতি সম্পন্ন করেছে — তাদেরই কিছু মতামত।</p>
     </div>
 
-    <div class="review-drag-wrap" id="reviewDragWrap">
+    <div class="review-drag-wrap anim-fade-up" id="reviewDragWrap">
       <div class="review-drag-track" id="reviewDragTrack">
-        <img src="review/1.png" alt="Review 1" loading="lazy">
-        <img src="review/2.png" alt="Review 2" loading="lazy">
-        <img src="review/3.png" alt="Review 3" loading="lazy">
-        <img src="review/4.png" alt="Review 4" loading="lazy">
-        <img src="review/5.png" alt="Review 5" loading="lazy">
+        <img src="review/1.png" alt="Review 1" class="anim-img">
+        <img src="review/2.png" alt="Review 2" class="anim-img">
+        <img src="review/3.png" alt="Review 3" class="anim-img">
+        <img src="review/4.png" alt="Review 4" class="anim-img">
+        <img src="review/5.png" alt="Review 5" class="anim-img">
       </div>
     </div>
   </div>
@@ -703,10 +725,10 @@
     </div>
     <div class="steps">
       <div class="step-line"></div>
-      <div class="step"><div class="num">১</div><h4>বই বেছে নাও</h4><p>ক্যাটাগরি থেকে তোমার প্রয়োজনীয় বই খুঁজে বের করো।</p></div>
-      <div class="step"><div class="num">২</div><h4>অর্ডার করো</h4><p>নাম, ঠিকানা ও ফোন নাম্বার দিয়ে অর্ডার কনফার্ম করো।</p></div>
-      <div class="step"><div class="num">৩</div><h4>হোম ডেলিভারি</h4><p>সারা বাংলাদেশে ২-৪ কার্যদিবসের মধ্যে বই পৌঁছে যাবে।</p></div>
-      <div class="step"><div class="num">৪</div><h4>চেক করে পেমেন্ট</h4><p>বই হাতে পেয়ে চেক করে ক্যাশ অন ডেলিভারিতে টাকা দাও।</p></div>
+      <div class="step anim-fade-up"><div class="num">১</div><h4>বই বেছে নাও</h4><p>ক্যাটাগরি থেকে তোমার প্রয়োজনীয় বই খুঁজে বের করো।</p></div>
+      <div class="step anim-fade-up"><div class="num">২</div><h4>অর্ডার করো</h4><p>নাম, ঠিকানা ও ফোন নাম্বার দিয়ে অর্ডার কনফার্ম করো।</p></div>
+      <div class="step anim-fade-up"><div class="num">৩</div><h4>হোম ডেলিভারি</h4><p>সারা বাংলাদেশে ২-৪ কার্যদিবসের মধ্যে বই পৌঁছে যাবে।</p></div>
+      <div class="step anim-fade-up"><div class="num">৪</div><h4>চেক করে পেমেন্ট</h4><p>বই হাতে পেয়ে চেক করে ক্যাশ অন ডেলিভারিতে টাকা দাও।</p></div>
     </div>
   </div>
 </section>
@@ -720,23 +742,23 @@
       <p>শিক্ষার্থীদের সবচেয়ে বেশি জিজ্ঞাসিত প্রশ্নের উত্তর এখানে দেওয়া হলো।</p>
     </div>
     <div class="faq-wrap">
-      <div class="faq-item open">
+      <div class="faq-item open anim-fade-up">
         <div class="faq-q" onclick="toggleFaq(this)"><span>বই কি সত্যিই ১০০% অরিজিনাল?</span><span class="plus">+</span></div>
         <div class="faq-a"><p>হ্যাঁ, আমাদের সকল বই সরাসরি প্রকাশক ও অনুমোদিত পরিবেশক থেকে সংগ্রহ করা হয়, তাই প্রতিটি বই ১০০% অরিজিনাল।</p></div>
       </div>
-      <div class="faq-item">
+      <div class="faq-item anim-fade-up">
         <div class="faq-q" onclick="toggleFaq(this)"><span>ডেলিভারি পেতে কত দিন সময় লাগে?</span><span class="plus">+</span></div>
         <div class="faq-a"><p>ঢাকার ভেতরে সাধারণত ১-২ কার্যদিবস এবং ঢাকার বাইরে ২-৪ কার্যদিবসের মধ্যে বই পৌঁছে যায়।</p></div>
       </div>
-      <div class="faq-item">
+      <div class="faq-item anim-fade-up">
         <div class="faq-q" onclick="toggleFaq(this)"><span>ক্যাশ অন ডেলিভারি কিভাবে কাজ করে?</span><span class="plus">+</span></div>
         <div class="faq-a"><p>অর্ডার করার পর কোনো অগ্রিম পেমেন্ট লাগে না। বই হাতে পেয়ে ভালোভাবে চেক করে ডেলিভারি ম্যানকে টাকা পরিশোধ করতে পারবে।</p></div>
       </div>
-      <div class="faq-item">
+      <div class="faq-item anim-fade-up">
         <div class="faq-q" onclick="toggleFaq(this)"><span>বই ফেরত বা পরিবর্তন করা যাবে কি?</span><span class="plus">+</span></div>
         <div class="faq-a"><p>ছাপার ত্রুটি বা ভুল বই পাঠানো হলে ডেলিভারির ৩ দিনের মধ্যে জানালে বিনামূল্যে পরিবর্তন করে দেওয়া হয়।</p></div>
       </div>
-      <div class="faq-item">
+      <div class="faq-item anim-fade-up">
         <div class="faq-q" onclick="toggleFaq(this)"><span>একসাথে একাধিক বই অর্ডার করা যাবে?</span><span class="plus">+</span></div>
         <div class="faq-a"><p>হ্যাঁ, একই অর্ডারে যত খুশি বই যোগ করতে পারবে, একসাথে ডেলিভারি চার্জও কমে আসবে।</p></div>
       </div>
@@ -929,7 +951,7 @@
           var stars = '';
           for(var i=1;i<=5;i++) stars += i <= b.rating ? '★' : '☆';
           return '<div class="search-result-item" data-id="' + b.id + '">'
-            + '<img src="' + b.image + '" alt="' + b.name + '" loading="lazy">'
+            + '<img src="' + b.image + '" alt="' + b.name + '">'
             + '<div class="sr-info"><div class="sr-name">' + b.name + '</div><div class="sr-meta">' + b.meta + ' ' + stars + '</div></div>'
             + '<div class="sr-price">৳ ' + b.price + '</div>'
           + '</div>';
@@ -978,7 +1000,7 @@
       var actions = b.stock
         ? '<div class="card-actions"><button class="btn-cart" data-name="' + b.name.replace(/'/g,"&apos;") + '" data-price="' + b.price + '" data-img="' + b.image + '"><i class="fas fa-cart-plus"></i> Cart</button><a href="details.html?book=' + b.id + '" class="btn-details">Details <i class="fas fa-arrow-right"></i></a></div>'
         : '<span class="out-of-stock">স্টকে নেই</span>';
-      return '<div class="book-card"><div class="cover-wrap"><img src="' + b.image + '" alt="' + b.name + '" loading="lazy">' + badge + '</div><div class="card-body"><div class="name">' + b.name + '</div><div class="meta">' + b.meta + '</div><div class="mini-stars">' + stars + '<span>(' + b.reviews + ')</span></div><div class="price"><span class="cur">৳ ' + b.price + '</span><span class="old">৳ ' + b.oldPrice + '</span></div>' + actions + '</div></div>';
+      return '<div class="book-card anim-fade-up"><div class="cover-wrap"><img src="' + b.image + '" alt="' + b.name + '" class="anim-img">' + badge + '</div><div class="card-body"><div class="name">' + b.name + '</div><div class="meta">' + b.meta + '</div><div class="mini-stars">' + stars + '<span>(' + b.reviews + ')</span></div><div class="price"><span class="cur">৳ ' + b.price + '</span><span class="old">৳ ' + b.oldPrice + '</span></div>' + actions + '</div></div>';
     }).join('');
   }
 
@@ -991,7 +1013,7 @@
     grid.innerHTML = combosData.map(function(c){
       var icon = c.badge === 'gift' ? 'fa-gift' : 'fa-star';
       var titleHtml = c.title.replace('কম্বো প্যাক','<span>কম্বো প্যাক</span>').replace('মেগা প্যাক','<span>মেগা প্যাক</span>');
-      return '<div class="combo-card"><div class="combo-card-top" style="background:' + c.bgGradient + '"><span class="combo-badge"><i class="fas ' + icon + '"></i> ' + c.badgeText + '</span><img src="' + c.image + '" alt="' + c.name + '" loading="lazy"></div><div class="combo-card-body"><h3>' + titleHtml + '</h3><p>' + c.subtitle + '</p><div class="combo-card-price"><span class="cur">৳ ' + c.price + '</span><span class="old">৳ ' + c.oldPrice + '</span></div><div class="combo-card-actions"><button class="combo-btn-order" onclick="addComboToCart(\'' + c.name + '\',' + c.price + ',\'' + c.image.replace('combo/','') + '\')"><i class="fas fa-shopping-cart"></i> অর্ডার করুন</button><a href="combo-details.html?combo=' + c.id + '" class="combo-btn-details" style="text-decoration:none;"><i class="fas fa-eye"></i> বিস্তারিত</a></div></div></div>';
+      return '<div class="combo-card anim-fade-up"><div class="combo-card-top" style="background:' + c.bgGradient + '"><span class="combo-badge"><i class="fas ' + icon + '"></i> ' + c.badgeText + '</span><img src="' + c.image + '" alt="' + c.name + '" class="anim-img"></div><div class="combo-card-body"><h3>' + titleHtml + '</h3><p>' + c.subtitle + '</p><div class="combo-card-price"><span class="cur">৳ ' + c.price + '</span><span class="old">৳ ' + c.oldPrice + '</span></div><div class="combo-card-actions"><button class="combo-btn-order" onclick="addComboToCart(\'' + c.name + '\',' + c.price + ',\'' + c.image.replace('combo/','') + '\')"><i class="fas fa-shopping-cart"></i> অর্ডার করুন</button><a href="combo-details.html?combo=' + c.id + '" class="combo-btn-details" style="text-decoration:none;"><i class="fas fa-eye"></i> বিস্তারিত</a></div></div></div>';
     }).join('');
 
     if(modals){
@@ -999,7 +1021,7 @@
         return '<div class="combo-modal-overlay" id="comboModal' + c.id + '"><div class="combo-modal"><button class="combo-modal-close" onclick="closeComboModal(' + c.id + ')">✕</button><h2>' + c.title + '</h2><p class="sub">এই প্যাকেজে মোট ' + c.books.length + 'টি বই রয়েছে। নিচে বইগুলোর তালিকা দেওয়া হলো:</p><div class="combo-modal-books">' + c.books.map(function(bid){
           var b = booksData.find(function(bb){ return bb.id === bid; });
           if(!b) return '<div class="combo-modal-book"><div class="mname">বই ' + bid + '</div></div>';
-          return '<div class="combo-modal-book"><img src="' + b.image + '" alt="' + b.name + '" loading="lazy"><div class="mname">' + b.name + '</div></div>';
+          return '<div class="combo-modal-book"><img src="' + b.image + '" alt="' + b.name + '"><div class="mname">' + b.name + '</div></div>';
         }).join('') + '</div><div style="text-align:center;margin-top:24px;"><button class="combo-btn-order" style="display:inline-flex;" onclick="addComboToCart(\'' + c.name + '\',' + c.price + ',\'' + c.image.replace('combo/','') + '\')"><i class="fas fa-cube"></i> ' + c.name + ' অর্ডার করুন</button></div></div></div>';
       }).join('');
 
@@ -1032,6 +1054,23 @@
   });
 
   updateCartCount();
+
+  // ─── SCROLL ANIMATIONS (YouTube-style fade-up) ───
+  var animEls = document.querySelectorAll('.anim-fade-up, .anim-img');
+  if('IntersectionObserver' in window){
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.15, rootMargin:'0px 0px -40px 0px'});
+    animEls.forEach(function(el){ observer.observe(el); });
+  } else {
+    animEls.forEach(function(el){ el.classList.add('visible'); });
+  }
+
 </script>
 
 <a href="https://wa.me/8801610877031" target="_blank" class="wa-float" aria-label="WhatsApp">

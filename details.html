@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;}
-  body{font-family:'Poppins','Hind Siliguri',sans-serif;background:#fbfbfd;color:#122043;}
+  body{overflow-x:hidden;font-family:'Poppins','Hind Siliguri',sans-serif;background:#fbfbfd;color:#122043;}
   :root{--navy:#0d1b3e;--orange:#f5820a;}
   .wa-float{
     position:fixed;bottom:80px;right:16px;z-index:9999;
@@ -23,6 +23,8 @@
     text-decoration:none;transition:transform .25s, box-shadow .25s;
   }
   .wa-float:hover{transform:scale(1.1);box-shadow:0 10px 32px rgba(37,211,102,.5);color:#fff;}
+  
+  @media(max-width:600px){.wa-float{bottom:24px;right:12px;width:44px;height:44px;font-size:22px;}}
   .wa-float .pulse{
     position:absolute;inset:0;border-radius:50%;
     animation:wa-pulse 2s infinite;
