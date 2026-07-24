@@ -3,1124 +3,1040 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>মূলনীতি — একাডেমিক বুক সিরিজ কালেকশন</title>
+<title>Rexora Admission Books | Medical & Varsity Admission Books</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
-  :root {
-    --navy-dark: #0A1128;
-    --navy-mid: #1C2541;
-    --navy-light: #3A506B;
-    --gold: #D4AF37;
-    --gold-light: #F3C63F;
-    --crimson: #8B1E22;
-    --bg-light: #F4F7F6;
-    --white: #FFFFFF;
-    --text-dark: #1C2541;
-    --text-muted: #5C6B73;
-    --whatsapp-green: #25D366;
-    --line: rgba(212, 172, 55, 0.25);
+  :root{
+    --navy:#0d1b3e;
+    --navy-2:#132552;
+    --navy-soft:#1c3266;
+    --orange:#f5820a;
+    --orange-2:#ff9a2e;
+    --cream:#fff8f0;
+    --ink:#122043;
+    --muted:#5b6478;
+    --line:#e9ecf3;
+    --gold:#ffb020;
+    --green:#1c8a4a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Hind Siliguri','Poppins',sans-serif;
+    color:var(--ink);
+    background:#fff;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.brand,.nav a,.btn{font-family:'Poppins','Hind Siliguri',sans-serif;}
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  img{max-width:100%;display:block;}
+  button{font-family:inherit;}
+  .container{max-width:1280px;margin:0 auto;padding:0 32px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12.5px;font-weight:700;letter-spacing:1px;
+    color:var(--orange);text-transform:uppercase;margin-bottom:12px;
+  }
+  .eyebrow::before{content:"";width:18px;height:2px;background:var(--orange);display:inline-block;}
+  .section-head{max-width:640px;margin:0 auto 44px;text-align:center;}
+  .section-head h2{font-size:30px;font-weight:800;color:var(--navy);line-height:1.3;}
+  .section-head h2 span{color:var(--orange);}
+  .section-head p{margin-top:12px;font-size:15px;color:var(--muted);line-height:1.7;}
+  section{padding:78px 0;}
 
-    --font-display: 'Lora', serif;
-    --font-body: 'Hind Siliguri', sans-serif;
-    --font-mono: 'IBM Plex Mono', monospace;
-  }
+  /* ---------- HEADER / NAV ---------- */
+  header.main{border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:50;}
+  .navwrap{display:flex;align-items:center;justify-content:space-between;height:92px;gap:24px;}
+  .brand{display:flex;align-items:center;gap:12px;}
+  .logo-badge{width:56px;height:56px;border-radius:50%;border:2px solid var(--orange);
+    display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--orange);
+    font-size:22px;background:#fff;flex-shrink:0;}
+  .brand-text .l1{font-size:20px;font-weight:800;color:var(--navy);letter-spacing:.3px;}
+  .brand-text .l2{font-size:11px;font-weight:700;color:var(--orange);letter-spacing:2px;}
+  nav.links{display:flex;align-items:center;gap:30px;}
+  nav.links a{font-size:14.5px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:5px;}
+  .home-pill{background:var(--orange);color:#fff !important;padding:9px 18px;border-radius:8px;}
+  .caret{font-size:10px;opacity:.6;}
+  .nav-actions{display:flex;align-items:center;gap:18px;}
+  .cart{position:relative;font-size:20px;color:var(--navy);}
+  .cart .count{position:absolute;top:-8px;right:-10px;background:var(--orange);color:#fff;
+    font-size:10px;font-weight:700;width:18px;height:18px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;}
+  .btn-order{background:var(--navy);color:#fff;padding:12px 22px;border-radius:8px;
+    font-size:14px;font-weight:600;border:none;cursor:pointer;}
+  .menu-toggle{display:none;background:none;border:none;font-size:22px;color:var(--navy);
+    cursor:pointer;padding:8px;align-items:center;justify-content:center;}
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: var(--font-body);
-    background: var(--bg-light);
-    color: var(--text-dark);
-    line-height: 1.7;
-    overflow-x: hidden;
-  }
-  
-  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
-  
-  /* Buttons */
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    font-family: var(--font-body);
-    font-weight: 700;
-    font-size: 16px;
-    padding: 14px 28px;
-    border-radius: 8px;
-    cursor: pointer;
-    border: none;
-    transition: all 0.3s ease;
-    text-decoration: none;
-  }
-  .btn:hover { transform: translateY(-3px); }
-  
-  .btn-primary {
-    background: var(--whatsapp-green);
-    color: #FFFFFF;
-    box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3);
-  }
-  .btn-primary:hover {
-    background: #20ba56;
-    box-shadow: 0 12px 30px rgba(37, 211, 102, 0.4);
-  }
-  
-  .btn-secondary {
-    background: var(--crimson);
-    color: #FFFFFF;
-    box-shadow: 0 8px 24px rgba(139, 30, 34, 0.25);
-  }
-  .btn-secondary:hover {
-    background: #75191c;
-    box-shadow: 0 12px 30px rgba(139, 30, 34, 0.35);
-  }
-
-  .btn-ghost {
-    background: transparent;
-    border: 2px solid var(--gold);
-    color: var(--gold);
-  }
-  .btn-ghost:hover {
-    background: var(--gold);
-    color: var(--navy-dark);
-  }
-
-  /* Section Title */
-  .section-header {
-    text-align: center;
-    margin-bottom: 50px;
-  }
-  .section-label {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.15em;
-    color: var(--crimson);
-    text-transform: uppercase;
-    display: block;
-    margin-bottom: 8px;
-    font-weight: 600;
-  }
-  .section-title {
-    font-family: var(--font-display);
-    font-size: clamp(28px, 4vw, 38px);
-    color: var(--navy-dark);
-    font-weight: 700;
+  /* ---------- MOBILE NAV ---------- */
+  .nav-overlay{position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:99;display:none;}
+  .nav-overlay.active{display:block;}
+  @media(max-width:900px){
+    .menu-toggle{display:flex;}
+    nav.links{
+      position:fixed;top:0;right:0;width:280px;height:100vh;
+      background:#fff;flex-direction:column;align-items:stretch;gap:0;
+      padding:80px 24px 24px;box-shadow:-4px 0 24px rgba(0,0,0,.12);
+      transform:translateX(100%);transition:transform .3s ease;z-index:100;
+    }
+    nav.links.open{transform:translateX(0);}
+    nav.links a{font-size:16px;padding:12px 0;border-bottom:1px solid var(--line);width:100%;}
+    nav.links a.home-pill{width:auto;display:inline-flex;}
+    .nav-actions{display:none;}
+    .search-row{max-width:100%;}
   }
 
-  /* ===================== HERO SECTION ===================== */
-  .hero {
-    background: radial-gradient(circle at 80% 20%, rgba(58, 80, 107, 0.25), transparent 50%),
-                linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
-    color: #FFFFFF;
-    position: relative;
-    padding: 100px 0 125px;
-    border-bottom: 5px solid var(--gold);
+  /* ---------- HERO (PRO) ---------- */
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(1100px 500px at 85% -10%, rgba(245,130,10,.10), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(13,27,62,.06), transparent 60%),
+      #fffdfa;
+    padding:50px 0 40px;
   }
-  .hero::after {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    height: 100px;
-    background: linear-gradient(to top, var(--bg-light), transparent);
-    pointer-events: none;
+  .hero-grid{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;
   }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 60px;
-    align-items: center;
+  .hero h1{font-size:48px;line-height:1.16;font-weight:800;color:var(--navy);letter-spacing:-.5px;}
+  .hero h1 span{color:var(--orange);position:relative;}
+  .hero p.sub{margin-top:20px;font-size:16.5px;color:var(--muted);line-height:1.75;max-width:480px;}
+
+  .search-row{margin-top:32px;display:flex;max-width:460px;border-radius:12px;overflow:hidden;
+    box-shadow:0 16px 34px -14px rgba(13,27,62,.28);border:1px solid var(--line);position:relative;}
+  .search-row input{flex:1;border:none;padding:16px 18px;font-size:14px;outline:none;font-family:inherit;}
+  .search-row button{background:var(--orange);color:#fff;border:none;padding:0 28px;
+    font-weight:700;font-size:14px;cursor:pointer;}
+  .search-wrap{position:relative;display:inline-block;max-width:460px;width:100%;}
+  .search-results{position:absolute;top:calc(100% + 4px);left:0;right:0;background:#fff;
+    border-radius:12px;box-shadow:0 12px 32px -8px rgba(13,27,62,.2);max-height:340px;
+    overflow-y:auto;z-index:100;display:none;border:1px solid var(--line);}
+  .search-results.open{display:block;}
+  .search-result-item{padding:12px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;
+    border-bottom:1px solid var(--line);transition:background .15s;}
+  .search-result-item:last-child{border-bottom:none;}
+  .search-result-item:hover{background:#f8f9fd;}
+  .search-result-item img{width:44px;height:58px;object-fit:cover;border-radius:8px;}
+  .search-result-item .sr-info{flex:1;min-width:0;}
+  .search-result-item .sr-name{font-size:13px;font-weight:700;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .search-result-item .sr-meta{font-size:11.5px;color:#7a8494;margin-top:2px;}
+  .search-result-item .sr-price{font-size:13px;font-weight:700;color:var(--orange);white-space:nowrap;}
+  .search-no-results{padding:24px;text-align:center;color:#7a8494;font-size:14px;}
+
+  .hero-ctas{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap;}
+  .cta-primary{background:var(--navy);color:#fff;padding:15px 28px;border-radius:10px;
+    font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;gap:8px;
+    box-shadow:0 14px 28px -12px rgba(13,27,62,.5);}
+  .cta-secondary{border:1.5px solid var(--line);color:var(--navy);padding:15px 26px;border-radius:10px;
+    font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;gap:8px;}
+
+  .hero-stats{display:flex;gap:0;margin-top:40px;border-top:1px solid var(--line);padding-top:26px;max-width:520px;}
+  .hero-stats .stat{flex:1;padding-right:18px;}
+  .hero-stats .stat b{font-size:24px;font-weight:800;color:var(--navy);display:block;}
+  .hero-stats .stat b span{color:var(--orange);}
+  .hero-stats .stat small{font-size:12px;color:var(--muted);font-weight:600;}
+
+  /* hero visual */
+  .stage{
+    position:relative;height:460px;display:flex;align-items:center;justify-content:center;
   }
-  .hero-eyebrow {
-    font-family: var(--font-mono);
-    color: var(--gold);
-    font-size: 14px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    display: block;
-    margin-bottom: 15px;
-    font-weight: 600;
+  .stage-blob{
+    position:absolute;inset:0;margin:auto;width:420px;height:420px;border-radius:50%;
+    background:radial-gradient(circle at 40% 30%, #fdece0, #fff6ec 60%, transparent 75%);
   }
-  .hero-title {
-    font-family: var(--font-display);
-    font-size: clamp(34px, 5vw, 52px);
-    line-height: 1.25;
-    margin-bottom: 24px;
-    text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  .hero-covers{
+    display:grid;grid-template-columns:1fr 1fr;gap:16px;
+    position:relative;z-index:2;max-width:360px;
   }
-  .hero-title em {
-    font-style: italic;
-    color: var(--gold-light);
+  .hero-cover{
+    border-radius:12px;overflow:hidden;
+    box-shadow:0 14px 34px -10px rgba(13,27,62,.35);
+    transition:transform .3s;
   }
-  .hero-sub {
-    font-size: 18px;
-    color: rgba(255, 255, 255, 0.9);
-    margin-bottom: 35px;
-    max-width: 550px;
-    line-height: 1.8;
+  .hero-cover:nth-child(2){transform:translateY(20px);}
+  .hero-cover:nth-child(3){transform:translateY(-20px);}
+  .hero-cover:nth-child(4){transform:translateY(20px);}
+  .hero-cover img{width:100%;display:block;aspect-ratio:3/4;object-fit:cover;}
+
+  /* ---------- TRUST STRIP ---------- */
+  .trust{background:var(--navy);color:#fff;padding:38px 0;}
+  .trust .container{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;}
+  .trust-item{display:flex;align-items:center;gap:14px;padding:10px 12px;
+    border-radius:12px;transition:background .2s;}
+  .trust-item:hover{background:rgba(255,255,255,.04);}
+  .trust-item .ic{width:48px;height:48px;border-radius:50%;border:2px solid var(--orange);
+    color:var(--orange);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+  .trust-item .t1{font-size:15px;font-weight:700;line-height:1.3;}
+  .trust-item .t2{font-size:12.5px;color:#aab2c8;margin-top:3px;line-height:1.4;}
+  .trust-item.accent .t1{color:var(--orange-2);}
+
+  /* ---------- CATEGORIES ---------- */
+  .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .cat-card{
+    background:#fff;border-radius:20px;padding:0;position:relative;overflow:hidden;
+    border:1px solid var(--line);transition:transform .3s, box-shadow .3s;
+    display:flex;flex-direction:column;
   }
-  
-  /* Hero Book Stack Visual */
-  .book-stack {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-    height: 320px;
+  .cat-card:hover{transform:translateY(-6px);box-shadow:0 24px 48px -16px rgba(13,27,62,.22);}
+  .cat-card-top{
+    padding:32px 28px 24px;position:relative;
+    display:flex;align-items:center;gap:18px;
   }
-  .stacked-book {
-    width: 170px;
-    aspect-ratio: 3/4.3;
-    border-radius: 4px;
-    box-shadow: -10px 15px 30px rgba(0,0,0,0.5);
-    position: absolute;
-    padding: 20px 15px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: transform 0.3s ease;
+  .cat-card .cat-card-top{background:linear-gradient(135deg, #fff5eb, #fff);}
+  .cat-card .ic-wrap{
+    width:64px;height:64px;border-radius:16px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;font-size:26px;
+    box-shadow:0 8px 24px -8px rgba(13,27,62,.15);
   }
-  .book-physics {
-    background: linear-gradient(135deg, #1D3557 0%, #102035 100%);
-    transform: rotate(-10deg) translate(-40px, -20px);
-    z-index: 1;
+  .cat-card .ic-wrap{background:linear-gradient(135deg, var(--orange), #ff9a2e);color:#fff;}
+  .cat-card .cat-label{flex:1;}
+  .cat-card .cat-label h3{font-size:17px;font-weight:800;color:var(--navy);}
+  .cat-card .cat-label .count-tag{font-size:12px;font-weight:700;color:var(--orange);display:block;margin-top:2px;}
+  .cat-card .cat-body{padding:0 28px 28px;flex:1;}
+  .cat-card .cat-body p{font-size:13px;color:var(--muted);line-height:1.7;}
+  .cat-card .cat-body .explore{
+    display:inline-flex;align-items:center;gap:8px;margin-top:16px;
+    font-size:13px;font-weight:700;padding:10px 22px;border-radius:10px;
+    transition:background .2s, color .2s;
   }
-  .book-chemistry {
-    background: linear-gradient(135deg, #064E3B 0%, #022C22 100%);
-    transform: rotate(5deg) translate(20px, 0px);
-    z-index: 3;
+  .cat-card .explore{background:var(--cream);color:var(--orange);}
+  .cat-card .explore:hover{background:var(--navy);color:#fff !important;}
+
+  /* ---------- WHATSAPP FLOATING ---------- */
+  .wa-float{
+    position:fixed;bottom:80px;right:16px;z-index:9999;
+    width:52px;height:52px;border-radius:50%;
+    background:#25d366;color:#fff;font-size:26px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 24px rgba(37,211,102,.4);
+    text-decoration:none;transition:transform .25s, box-shadow .25s;
   }
-  .book-math {
-    background: linear-gradient(135deg, #5B21B6 0%, #3B0764 100%);
-    transform: rotate(-3deg) translate(-10px, 10px);
-    z-index: 2;
+  .wa-float:hover{transform:scale(1.1);box-shadow:0 10px 32px rgba(37,211,102,.5);color:#fff;}
+  .wa-float .pulse{
+    position:absolute;inset:0;border-radius:50%;
+    animation:wa-pulse 2s infinite;
   }
-  .book-title-mini {
-    font-family: var(--font-display);
-    color: #FFFFFF;
-    font-size: 16px;
-    font-weight: 700;
+  @keyframes wa-pulse{
+    0%{box-shadow:0 0 0 0 rgba(37,211,102,.5);}
+    70%{box-shadow:0 0 0 16px rgba(37,211,102,0);}
+    100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}
   }
 
-  /* ===================== PRODUCT GRID SECTION ===================== */
-  .products-section {
-    padding: 100px 0;
-    background: var(--white);
+  /* ---------- COMBO PACK ---------- */
+  .combo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:28px;}
+  .combo-card{
+    background:#fff;border-radius:18px;overflow:hidden;
+    box-shadow:0 2px 16px rgba(0,0,0,.06);border:1px solid var(--line);
+    transition:box-shadow .3s, transform .3s;
   }
-  .product-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 40px;
+  .combo-card:hover{box-shadow:0 18px 40px -14px rgba(13,27,62,.2);transform:translateY(-4px);}
+  .combo-card-top{
+    position:relative;background:linear-gradient(135deg, var(--navy), var(--navy-2));
+    display:flex;align-items:center;justify-content:center;padding:20px;
   }
-  @media (max-width: 768px) {
-    .product-grid { grid-template-columns: 1fr; }
+  .combo-card-top .combo-badge{
+    position:absolute;top:14px;left:14px;
+    display:inline-flex;align-items:center;gap:5px;
+    background:rgba(245,130,10,.2);border:1px solid rgba(245,130,10,.35);
+    padding:5px 12px;border-radius:30px;font-size:10px;font-weight:700;color:var(--orange);z-index:2;
   }
-  .product-card {
-    background: var(--bg-light);
-    border-radius: 16px;
-    border: 1px solid rgba(0,0,0,0.05);
-    padding: 30px;
-    display: grid;
-    grid-template-columns: 0.8fr 1.2fr;
-    gap: 24px;
-    align-items: center;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.02);
-    transition: all 0.3s ease;
+  .combo-card-top img{
+    width:auto;height:200px;display:block;
+    object-fit:contain;border-radius:10px;
+    filter:drop-shadow(0 8px 24px rgba(0,0,0,.35));
+    transition:transform .3s;
   }
-  .product-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 35px rgba(0,0,0,0.08);
-    border-color: var(--gold);
+  .combo-card:hover .combo-card-top img{transform:scale(1.03);}
+  .combo-card-body{padding:22px 20px 24px;}
+  .combo-card-body h3{font-size:19px;font-weight:800;color:var(--navy);line-height:1.3;}
+  .combo-card-body h3 span{color:var(--orange);}
+  .combo-card-body p{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.6;}
+  .combo-card-price{display:flex;align-items:center;gap:12px;margin-top:14px;}
+  .combo-card-price .cur{font-size:26px;font-weight:800;color:var(--navy);}
+  .combo-card-price .old{font-size:14px;color:#b0b0b0;text-decoration:line-through;}
+  .combo-card-actions{display:flex;gap:10px;margin-top:18px;}
+  .combo-btn-order{
+    flex:1.2;text-align:center;background:var(--orange);color:#fff;
+    padding:12px 0;border-radius:10px;font-weight:700;font-size:14px;
+    border:none;cursor:pointer;transition:background .2s, transform .2s;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
   }
-  .product-book-visual {
-    aspect-ratio: 3/4.3;
-    border-radius: 4px;
-    padding: 15px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    box-shadow: -8px 12px 25px rgba(0,0,0,0.3);
-    color: #FFFFFF;
+  .combo-btn-order:hover{background:#e67500;transform:translateY(-1px);}
+  .combo-btn-details{
+    flex:0.8;text-align:center;background:transparent;color:var(--navy);
+    padding:12px 0;border-radius:10px;font-weight:700;font-size:14px;
+    border:1.5px solid var(--line);cursor:pointer;transition:border-color .2s, background .2s;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
   }
-  .product-details {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    height: 100%;
+  .combo-btn-details:hover{border-color:var(--orange);background:#fff8f0;color:var(--orange);}
+
+  /* ---------- COMBO DETAILS MODAL ---------- */
+  .combo-modal-overlay{
+    display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);
+    z-index:100;align-items:center;justify-content:center;padding:20px;
+    backdrop-filter:blur(4px);
   }
-  .product-name {
-    font-family: var(--font-display);
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--navy-dark);
-    margin-bottom: 8px;
+  .combo-modal-overlay.active{display:flex;}
+  .combo-modal{
+    background:#fff;border-radius:20px;max-width:820px;width:100%;max-height:85vh;
+    overflow-y:auto;padding:36px;position:relative;
   }
-  .product-desc {
-    font-size: 14px;
-    color: var(--text-muted);
-    margin-bottom: 15px;
+  .combo-modal-close{
+    position:absolute;top:16px;right:18px;background:var(--line);border:none;
+    width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;color:var(--muted);
+    transition:background .2s;
   }
-  .product-price {
-    margin-bottom: 20px;
+  .combo-modal-close:hover{background:#ddd;}
+  .combo-modal h2{font-size:22px;font-weight:800;color:var(--navy);margin-bottom:6px;}
+  .combo-modal h2 span{color:var(--orange);}
+  .combo-modal .sub{font-size:13px;color:var(--muted);margin-bottom:24px;}
+  .combo-modal-books{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:12px;}
+  .combo-modal-book{
+    border:1px solid var(--line);border-radius:10px;overflow:hidden;
+    text-align:center;transition:box-shadow .2s;
   }
-  .prod-price-old {
-    font-family: var(--font-mono);
-    font-size: 14px;
-    text-decoration: line-through;
-    color: var(--text-muted);
-    margin-right: 8px;
+  .combo-modal-book:hover{box-shadow:0 6px 16px -8px rgba(0,0,0,.15);}
+  .combo-modal-book img{width:100%;display:block;aspect-ratio:3/4;object-fit:cover;}
+  .combo-modal-book .mname{font-size:11px;font-weight:600;color:var(--ink);padding:6px 4px;line-height:1.3;}
+
+  /* ---------- BOOKS GRID ---------- */
+  .bg-alt{background:#fbfbfd;}
+  .books-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+  .book-card{
+    border:1px solid var(--line);border-radius:16px;background:#fff;
+    text-align:left;transition:all .35s cubic-bezier(.4,0,.2,1);position:relative;
+    overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.04);
   }
-  .prod-price-new {
-    font-family: var(--font-display);
-    font-size: 24px;
-    font-weight: 700;
-    color: var(--crimson);
+  .book-card:hover{box-shadow:0 20px 40px -14px rgba(13,27,62,.25);transform:translateY(-6px);}
+  .cover-wrap{
+    position:relative;overflow:hidden;background:#f8f8f8;
+    display:flex;align-items:center;justify-content:center;
+    padding:20px 24px 0;
+  }
+  .cover-wrap img{width:90%;display:block;aspect-ratio:3/4;object-fit:cover;
+    transition:transform .4s cubic-bezier(.4,0,.2,1);
+    box-shadow:0 6px 20px -4px rgba(0,0,0,.28);}
+  .book-card:hover .cover-wrap img{transform:translateY(-3px) scale(1.03);
+    box-shadow:0 12px 32px -6px rgba(0,0,0,.35);}
+  .badge-sale{
+    position:absolute;top:12px;right:12px;background:var(--orange);color:#fff;font-size:10px;
+    font-weight:800;padding:4px 10px;border-radius:6px;z-index:2;box-shadow:0 2px 6px rgba(0,0,0,.2);
+  }
+  .badge-new{
+    position:absolute;top:12px;right:12px;background:var(--green);color:#fff;font-size:10px;
+    font-weight:800;padding:4px 10px;border-radius:6px;z-index:2;box-shadow:0 2px 6px rgba(0,0,0,.2);
+  }
+  .card-body{padding:14px 16px 18px;}
+  .book-card .name{font-size:15px;font-weight:700;color:var(--ink);}
+  .book-card .meta{font-size:12.5px;color:var(--muted);margin-top:2px;}
+  .book-card .mini-stars{color:var(--gold);font-size:12px;margin-top:6px;letter-spacing:1px;}
+  .book-card .mini-stars span{color:var(--muted);margin-left:4px;font-size:11px;}
+  .book-card .price{display:flex;align-items:center;gap:10px;margin-top:10px;}
+  .book-card .price .cur{font-size:18px;font-weight:800;color:var(--navy);}
+  .book-card .price .old{font-size:12px;color:#b0b0b0;text-decoration:line-through;}
+  .card-actions{display:flex;gap:8px;margin-top:12px;}
+  .btn-cart{
+    flex:1;text-align:center;background:var(--orange);color:#fff;
+    padding:9px 0;border-radius:8px;font-size:12.5px;font-weight:700;
+    transition:background .2s, transform .2s;border:none;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  }
+  .btn-cart:hover{background:#e67500;transform:translateY(-1px);}
+  .btn-details{
+    flex:1;text-align:center;background:transparent;color:var(--navy);
+    padding:9px 0;border-radius:8px;font-size:12.5px;font-weight:700;
+    border:1.5px solid var(--line);cursor:pointer;text-decoration:none;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    transition:border-color .2s, background .2s;
+  }
+  .btn-details:hover{border-color:var(--navy);background:#f8f9fd;}
+  .out-of-stock{color:#c0392b;font-weight:700;font-size:13px;margin-top:14px;display:block;text-align:center;}
+  .view-all-wrap{text-align:center;margin-top:48px;}
+  .btn-outline-navy{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--navy);
+    color:var(--navy);padding:13px 28px;border-radius:10px;font-weight:700;font-size:14px;
+    transition:background .2s, color .2s;}
+  .btn-outline-navy:hover{background:var(--navy);color:#fff;}
+
+  /* ---------- WHY CHOOSE US ---------- */
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+  .why-card{padding:28px 22px;border-radius:16px;border:1px solid var(--line);text-align:left;
+    transition:box-shadow .2s;}
+  .why-card:hover{box-shadow:0 18px 32px -18px rgba(13,27,62,.25);}
+  .why-card .ic{width:52px;height:52px;border-radius:12px;background:var(--cream);color:var(--orange);
+    display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px;}
+  .why-card h4{font-size:15.5px;font-weight:800;color:var(--navy);}
+  .why-card p{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.6;}
+
+  /* ---------- REVIEWS ---------- */
+  .review-drag-wrap{
+    position:relative;overflow:hidden;padding:14px 0;cursor:grab;user-select:none;
+    -webkit-user-select:none;
+  }
+  .review-drag-wrap:active{cursor:grabbing;}
+  .review-drag-track{
+    display:flex;gap:20px;width:fit-content;pointer-events:none;
+  }
+  .review-drag-track img{
+    height:200px;width:auto;border-radius:10px;flex-shrink:0;
+    box-shadow:0 4px 16px -6px rgba(0,0,0,.12);pointer-events:none;
+  }
+  @media(max-width:768px){
+    .review-drag-track img{height:140px;}
+    .review-drag-track{gap:12px;}
   }
 
-  /* Cart Controls inside Product Card */
-  .cart-control-wrapper {
-    margin-top: auto;
-  }
-  .qty-selector {
-    display: none;
-    align-items: center;
-    background: var(--navy-dark);
-    border-radius: 8px;
-    padding: 6px;
-    width: fit-content;
-    gap: 15px;
-  }
-  .qty-btn {
-    background: var(--navy-light);
-    color: #FFFFFF;
-    border: none;
-    width: 32px; height: 32px;
-    border-radius: 6px;
-    font-weight: 700;
-    font-size: 18px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.2s;
-  }
-  .qty-btn:hover { background: var(--gold); color: var(--navy-dark); }
-  .qty-val {
-    color: #FFFFFF;
-    font-family: var(--font-mono);
-    font-weight: 700;
-    font-size: 16px;
-    min-width: 20px;
-    text-align: center;
-  }
 
-  /* ===================== BENEFITS SECTION ===================== */
-  .benefits {
-    padding: 90px 0;
-    background: var(--bg-light);
-  }
-  .benefit-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
-  }
-  @media (max-width: 991px) {
-    .benefit-grid { grid-template-columns: 1fr; }
-  }
-  .benefit-card {
-    background: var(--white);
-    padding: 35px 25px;
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(10, 17, 40, 0.03);
-    border: 1px solid rgba(0,0,0,0.03);
-    transition: all 0.3s ease;
-  }
-  .benefit-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 35px rgba(10, 17, 40, 0.08);
-    border-color: var(--gold);
-  }
-  .benefit-icon {
-    width: 50px; height: 50px;
-    background: rgba(212, 175, 55, 0.15);
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 20px;
-    color: var(--crimson);
-  }
-  .benefit-title {
-    font-family: var(--font-display);
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--navy-dark);
-    margin-bottom: 12px;
-  }
-  .benefit-text {
-    font-size: 15px;
-    color: var(--text-muted);
-  }
+  /* ---------- HOW TO ORDER ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;}
+  .step{text-align:center;padding:0 18px;position:relative;}
+  .step .num{width:56px;height:56px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;
+    font-size:20px;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;position:relative;z-index:2;}
+  .step h4{font-size:15px;font-weight:800;color:var(--navy);}
+  .step p{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.6;}
+  .step-line{position:absolute;top:28px;left:calc(12.5% + 28px);right:calc(12.5% + 28px);
+    height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 14px);z-index:1;}
 
-  /* ===================== CHECKOUT CONTAINER ===================== */
-  .order-section {
-    padding: 90px 0;
-    background: linear-gradient(180deg, var(--white) 0%, var(--bg-light) 100%);
-  }
-  .order-container {
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 50px;
-    background: var(--white);
-    border-radius: 20px;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.06);
-    overflow: hidden;
-    border: 1px solid rgba(0,0,0,0.05);
-  }
-  @media (max-width: 991px) {
-    .order-container { grid-template-columns: 1fr; }
-  }
-  
-  /* Dynamic Shopping Cart Summary Side */
-  .order-info {
-    background: var(--navy-dark);
-    color: #FFFFFF;
-    padding: 50px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-  .cart-header h3 {
-    font-family: var(--font-display);
-    font-size: 28px;
-    margin-bottom: 10px;
-    color: var(--white);
-  }
-  .cart-empty-msg {
-    color: rgba(255,255,255,0.6);
-    font-size: 15px;
-    margin-top: 30px;
-    text-align: center;
-    padding: 40px 20px;
-    border: 2px dashed rgba(255,255,255,0.15);
-    border-radius: 8px;
-  }
-  .cart-items-list {
-    margin-top: 25px;
-    max-height: 280px;
-    overflow-y: auto;
-    padding-right: 10px;
-  }
-  .cart-item-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px 0;
-    border-bottom: 1px solid rgba(255,255,255,0.1);
-  }
-  .cart-item-info {
-    display: flex;
-    flex-direction: column;
-  }
-  .cart-item-name {
-    font-weight: 600;
-    font-size: 15px;
-  }
-  .cart-item-qty {
-    font-size: 12px;
-    color: var(--gold-light);
-    font-family: var(--font-mono);
-  }
-  .cart-item-subtotal {
-    font-family: var(--font-mono);
-    font-weight: 700;
-    font-size: 15px;
-  }
-  .cart-total-box {
-    background: rgba(255,255,255,0.05);
-    padding: 20px;
-    border-radius: 8px;
-    border-left: 4px solid var(--gold);
-    margin-top: 25px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .total-label {
-    font-size: 16px;
-    font-weight: 600;
-  }
-  .total-price {
-    font-family: var(--font-display);
-    font-size: 32px;
-    font-weight: 700;
-    color: var(--gold-light);
-  }
+  /* ---------- FAQ ---------- */
+  .faq-wrap{max-width:800px;margin:0 auto;}
+  .faq-item{border:1px solid var(--line);border-radius:12px;margin-bottom:14px;overflow:hidden;}
+  .faq-q{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;
+    cursor:pointer;font-size:14.5px;font-weight:700;color:var(--navy);background:#fff;}
+  .faq-q .plus{font-size:20px;color:var(--orange);transition:transform .2s;flex-shrink:0;margin-left:16px;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .25s ease;background:#fff;}
+  .faq-a p{padding:0 22px 20px;font-size:13.5px;color:var(--muted);line-height:1.7;}
+  .faq-item.open .faq-a{max-height:200px;}
 
-  /* Form Styling */
-  .order-form-container {
-    padding: 50px;
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:linear-gradient(180deg, var(--navy) 0%, #0a142f 100%);
+    padding:56px 0 0;position:relative;overflow:hidden;
   }
-  .form-title {
-    font-family: var(--font-display);
-    font-size: 24px;
-    margin-bottom: 25px;
-    color: var(--navy-dark);
+  footer::before{
+    content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);
+    width:600px;height:600px;border-radius:50%;
+    background:radial-gradient(circle,rgba(245,130,10,.04),transparent 60%);
   }
-  .form-group {
-    margin-bottom: 20px;
+  .foot-inner{
+    display:flex;align-items:center;justify-content:space-between;gap:32px;
+    padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.06);flex-wrap:wrap;
+    position:relative;z-index:2;
   }
-  .form-label {
-    display: block;
-    font-weight: 600;
-    margin-bottom: 8px;
-    font-size: 14px;
-    color: var(--navy-mid);
+  .foot-brand{display:flex;align-items:center;gap:16px;}
+  .foot-brand .logo-badge{
+    width:52px;height:52px;border-radius:50%;
+    border:2px solid var(--orange);background:rgba(245,130,10,.08);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;color:var(--orange);font-size:20px;flex-shrink:0;
+    box-shadow:0 0 20px rgba(245,130,10,.15);
   }
-  .form-control {
-    width: 100%;
-    padding: 12px 16px;
-    border: 2px solid #E2E8F0;
-    border-radius: 8px;
-    font-family: var(--font-body);
-    font-size: 15px;
-    transition: all 0.3s;
-    background: #F8FAFC;
+  .foot-brand .l1{font-size:20px;font-weight:800;color:#fff;letter-spacing:.5px;}
+  .foot-brand .l2{font-size:10.5px;font-weight:700;color:var(--orange);letter-spacing:2.5px;text-transform:uppercase;}
+  .foot-brand .tag{font-size:12px;color:#8892b0;margin-top:2px;}
+  .foot-mid{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+  .foot-mid a{
+    width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.06);
+    display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff;
+    transition:all .25s;border:1px solid rgba(255,255,255,.06);
   }
-  .form-control:focus {
-    outline: none;
-    border-color: var(--navy-light);
-    background: #FFFFFF;
-    box-shadow: 0 0 0 4px rgba(58, 80, 107, 0.1);
+  .foot-mid a:hover{background:var(--orange);border-color:var(--orange);transform:translateY(-2px);}
+  .foot-mid .pay-badge{
+    background:#fff;padding:6px 16px;border-radius:10px;
+    border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;
+    box-shadow:0 2px 8px rgba(0,0,0,.15);
   }
-  .form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
+  .foot-info{display:flex;align-items:center;gap:24px;flex-wrap:wrap;}
+  .foot-info a,.foot-info span{
+    display:flex;align-items:center;gap:8px;color:#b0bcdb;font-size:13px;
+    text-decoration:none;transition:color .2s;
   }
+  .foot-info a:hover{color:var(--orange-2);}
+  .foot-info i{width:32px;height:32px;border-radius:50%;background:rgba(245,130,10,.1);
+    display:flex;align-items:center;justify-content:center;color:var(--orange);font-size:13px;}
+  .foot-bottom{text-align:center;padding:24px 0;font-size:12px;color:#6a75a0;position:relative;z-index:2;}
 
-  /* ===================== FAQ SECTION ===================== */
-  .faq {
-    padding: 90px 0;
-    background: var(--white);
+  @media(max-width:1100px){
+    .books-grid{grid-template-columns:repeat(2,1fr);}
+    .trust .container{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:8px;}
+    .trust .container::-webkit-scrollbar{height:4px;}
+    .trust .container::-webkit-scrollbar-thumb{background:var(--orange);border-radius:4px;}
+    .trust-item{flex:0 0 200px;scroll-snap-align:start;padding:10px 12px;}
+    .foot-inner{flex-direction:column;text-align:center;justify-content:center;gap:24px;}
+    .foot-mid{justify-content:center;}
+    .foot-info{justify-content:center;gap:16px;}
+    .why-grid{grid-template-columns:repeat(2,1fr);}
+    .steps{grid-template-columns:repeat(2,1fr);gap:30px;}
+    .step-line{display:none;}
+    .hero-grid{grid-template-columns:1fr;}
   }
-  .faq-container {
-    max-width: 750px;
-    margin: 0 auto;
-  }
-  .faq-item {
-    background: var(--bg-light);
-    border-radius: 8px;
-    margin-bottom: 15px;
-    overflow: hidden;
-    border: 1px solid rgba(0,0,0,0.03);
-  }
-  .faq-q {
-    width: 100%;
-    text-align: left;
-    background: none;
-    border: none;
-    padding: 20px;
-    font-family: var(--font-body);
-    font-size: 17px;
-    font-weight: 700;
-    color: var(--navy-dark);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    cursor: pointer;
-  }
-  .faq-icon {
-    font-family: var(--font-mono);
-    color: var(--crimson);
-    font-size: 22px;
-    transition: transform 0.3s;
-  }
-  .faq-item.active .faq-icon {
-    transform: rotate(45deg);
-  }
-  .faq-a {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.3s ease-out, padding 0.3s ease-out;
-    padding: 0 20px;
-    color: var(--text-muted);
-    font-size: 15px;
-  }
-  .faq-item.active .faq-a {
-    max-height: 200px;
-    padding-bottom: 20px;
-  }
+  @media(max-width:900px){
+    .combo-grid{grid-template-columns:1fr;}
+    .combo-card-top img{height:160px;}
+    .cats{grid-template-columns:1fr;}
+    .container{padding:0 16px;}
+    .books-grid{grid-template-columns:repeat(2,1fr);gap:14px;}
 
-  /* ===================== FLOATING WHATSAPP BUTTON ===================== */
-  .floating-wp {
-    position: fixed;
-    bottom: 30px;
-    right: 30px;
-    background: var(--whatsapp-green);
-    color: #FFFFFF;
-    width: 60px; height: 60px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
-    z-index: 9999;
-    text-decoration: none;
-    transition: transform 0.3s;
-    animation: wpPulse 2s infinite;
   }
-  .floating-wp:hover {
-    transform: scale(1.1);
-  }
-  
-  @keyframes wpPulse {
-    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
-    70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
-  }
-
-  /* Sticky Cart Bar for Mobile/General UX */
-  .floating-cart-badge {
-    position: fixed;
-    bottom: 30px;
-    left: 30px;
-    background: var(--navy-dark);
-    color: var(--gold-light);
-    border: 2px solid var(--gold);
-    padding: 12px 20px;
-    border-radius: 30px;
-    display: none;
-    align-items: center;
-    gap: 10px;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
-    z-index: 999;
-    text-decoration: none;
-    font-weight: 700;
-  }
-
-  /* ===================== FOOTER ===================== */
-  footer {
-    background: var(--navy-dark);
-    color: rgba(255, 255, 255, 0.7);
-    padding: 60px 0;
-    text-align: center;
-    border-top: 5px solid var(--gold);
-  }
-  footer .brand {
-    font-family: var(--font-display);
-    color: var(--white);
-    font-size: 28px;
-    font-weight: 700;
-    margin-bottom: 10px;
-  }
-</style>
+@media(max-width:600px){
+     .books-grid{grid-template-columns:repeat(2,1fr);gap:10px;}
+     .container{padding:0 10px;}
+     .hero h1{font-size:28px;}
+     .why-grid{grid-template-columns:1fr;}
+     .search-row{max-width:100%;}
+   }
+   .fly-to-cart{position:fixed;z-index:9999;pointer-events:none;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:all .5s cubic-bezier(.2,.8,.3,1);opacity:1;}
+   @keyframes flyToCart{0%{opacity:1;transform:scale(1);}100%{opacity:0;transform:scale(.3) translateY(-60px);}}
+   @keyframes cartBounce{0%,100%{transform:scale(1);}50%{transform:scale(1.3);}}
+   .cart-bounce{animation:cartBounce .4s ease;}
+ </style>
+<script>document.write('<script src="books.js?v='+new Date().getTime()+'"><\/script><script src="combos.js?v='+new Date().getTime()+'"><\/script>');</script>
 </head>
 <body>
 
-<!-- ============ HERO SECTION ============ -->
-<header class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <span class="hero-eyebrow">একাডেমিক বুক সিরিজ</span>
-      <h1 class="hero-title">সহজে বোঝার দারুণ উপায়<br><em>মূলনীতি</em> বুক সিরিজ</h1>
-      <p class="hero-sub">
-        কঠিন একাডেমিক বিষয়গুলোকে সহজ ও সাবলীল ভাষায় মুখস্থ ছাড়াই আয়ত্ত করতে তৈরি করা হয়েছে ৪টি ভিন্ন বিষয়ের পূর্ণাঙ্গ গাইড সিরিজ।
-      </p>
-
-      <div style="display: flex; gap: 16px; flex-wrap: wrap;">
-        <a class="btn btn-secondary" href="#products">আমাদের বইগুলো দেখুন</a>
-        <a class="btn btn-ghost" href="#order-form-container">সরাসরি অর্ডার করুন</a>
-      </div>
+<!-- HEADER -->
+<header class="main">
+  <div class="container navwrap">
+    <div class="brand">
+      <div class="logo-badge">R</div>
+      <div class="brand-text"><div class="l1">REXORA</div><div class="l2">ADMISSION BOOKS</div></div>
     </div>
-
-    <div class="book-stack">
-      <div class="stacked-book book-physics">
-        <div class="book-title-mini">মূলনীতি<br><span style="font-size:12px; font-weight:normal; opacity:0.8;">পদার্থবিজ্ঞান</span></div>
-        <span style="font-size:11px; color:var(--gold);">ড. রফিকুল ইসলাম</span>
-      </div>
-      <div class="stacked-book book-math">
-        <div class="book-title-mini">মূলনীতি<br><span style="font-size:12px; font-weight:normal; opacity:0.8;">উচ্চতর গণিত</span></div>
-        <span style="font-size:11px; color:var(--gold);">ড. রফিকুল ইসলাম</span>
-      </div>
-      <div class="stacked-book book-chemistry">
-        <div class="book-title-mini">মূলনীতি<br><span style="font-size:12px; font-weight:normal; opacity:0.8;">রসায়ন বিজ্ঞান</span></div>
-        <span style="font-size:11px; color:var(--gold);">ড. রফিকুল ইসলাম</span>
-      </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+      <i class="fas fa-bars"></i>
+    </button>
+    <nav class="links" id="navLinks">
+      <a href="#" class="home-pill"><i class="fas fa-house"></i> Home</a>
+      <a href="#books">Medical</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://wa.me/8801610877031" target="_blank">Contact</a>
+    </nav>
+    <div class="nav-overlay" id="navOverlay"></div>
+    <div class="nav-actions">
+      <a href="cart.html" class="cart"><i class="fas fa-cart-shopping"></i><span class="count">0</span></a>
+      <a href="#books" class="btn-order">অর্ডার করুন</a>
     </div>
   </div>
 </header>
 
-<!-- ============ PRODUCTS GRID SECTION ============ -->
-<section class="products-section" id="products">
-  <div class="wrap">
-    <div class="section-header">
-      <span class="section-label">বুক কালেকশন</span>
-      <h2 class="section-title">আপনার প্রয়োজনীয় বইটি কার্টে যোগ করুন</h2>
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <h1>মেডিকেল ও ভার্সিটি<br>ভর্তির <span>সম্পূর্ণ প্রস্তুতি</span><br>এক জায়গায়</h1>
+      <p class="sub">৪৫ বছরের অভিজ্ঞতায় তৈরি আপডেটেড সিলেবাস, মডেল টেস্ট ও প্রশ্নব্যাংক — সবই ১০০% অরিজিনাল, ক্যাশ অন ডেলিভারিতে সারা বাংলাদেশে।</p>
+
+      <div class="search-wrap">
+      <div class="search-row">
+        <input type="text" id="heroSearch" placeholder="বাংলায় লিখে বই খুঁজুন...">
+        <button>খুঁজুন</button>
+      </div>
+      <div class="search-results" id="heroSearchResults"></div>
     </div>
 
-    <div class="product-grid">
-      
-      <!-- Book 1 -->
-      <div class="product-card" id="prod-card-1">
-        <div class="product-book-visual" style="background: linear-gradient(135deg, #1D3557 0%, #102035 100%);">
-          <span style="font-size: 11px; font-family: var(--font-mono); color: var(--gold);">PHYSICS</span>
-          <div style="font-family: var(--font-display); font-weight: 700; font-size: 18px;">মূলনীতি<br><span style="font-size:12px; font-weight:normal; opacity:0.8;">পদার্থবিজ্ঞান</span></div>
-          <span style="font-size: 10px; opacity:0.7;">ড. রফিকুল ইসলাম</span>
-        </div>
-        <div class="product-details">
-          <div>
-            <h3 class="product-name">পদার্থবিজ্ঞান গাইড</h3>
-            <p class="product-desc">সহজ চিত্র এবং ধাপে ধাপে গাণিতিক সমস্যা সমাধানের আধুনিক টেকনিক সংবলিত বই।</p>
-          </div>
-          <div class="product-price">
-            <span class="prod-price-old">৳৭০০</span>
-            <span class="prod-price-new">৳৪৯০</span>
-          </div>
-          <div class="cart-control-wrapper">
-            <button class="btn btn-secondary" style="width: 100%;" onclick="addToCart(1)" id="add-btn-1">কার্টে যোগ করুন</button>
-            <div class="qty-selector" id="qty-sel-1">
-              <button class="qty-btn" onclick="updateQty(1, -1)">-</button>
-              <span class="qty-val" id="qty-val-1">0</span>
-              <button class="qty-btn" onclick="updateQty(1, 1)">+</button>
-            </div>
-          </div>
-        </div>
+      <div class="hero-ctas">
+        <a href="#books" class="cta-primary"><i class="fas fa-book-open"></i> এখনই অর্ডার করুন</a>
+        <a href="#reviews" class="cta-secondary">রিভিউ দেখুন →</a>
       </div>
 
-      <!-- Book 2 -->
-      <div class="product-card" id="prod-card-2">
-        <div class="product-book-visual" style="background: linear-gradient(135deg, #064E3B 0%, #022C22 100%);">
-          <span style="font-size: 11px; font-family: var(--font-mono); color: var(--gold);">CHEMISTRY</span>
-          <div style="font-family: var(--font-display); font-weight: 700; font-size: 18px;">মূলনীতি<br><span style="font-size:12px; font-weight:normal; opacity:0.8;">রসায়ন বিজ্ঞান</span></div>
-          <span style="font-size: 10px; opacity:0.7;">ড. রফিকুল ইসলাম</span>
-        </div>
-        <div class="product-details">
-          <div>
-            <h3 class="product-name">রসায়ন বিজ্ঞান গাইড</h3>
-            <p class="product-desc">জটিল বিক্রিয়া সহজ ছকে বোঝার এবং মনে রাখার দারুণ সব শর্টকাট মেথড নিয়ে এই গাইড।</p>
-          </div>
-          <div class="product-price">
-            <span class="prod-price-old">৳৬৫০</span>
-            <span class="prod-price-new">৳৪৫০</span>
-          </div>
-          <div class="cart-control-wrapper">
-            <button class="btn btn-secondary" style="width: 100%;" onclick="addToCart(2)" id="add-btn-2">কার্টে যোগ করুন</button>
-            <div class="qty-selector" id="qty-sel-2">
-              <button class="qty-btn" onclick="updateQty(2, -1)">-</button>
-              <span class="qty-val" id="qty-val-2">0</span>
-              <button class="qty-btn" onclick="updateQty(2, 1)">+</button>
-            </div>
-          </div>
-        </div>
+      <div class="hero-stats">
+        <div class="stat"><b>৪৫<span>+</span></b><small>বছরের সাফল্য</small></div>
+        <div class="stat"><b>৫০<span>k</span>+</b><small>সন্তুষ্ট শিক্ষার্থী</small></div>
+        <div class="stat"><b>২০০<span>+</span></b><small>বইয়ের কালেকশন</small></div>
+        <div class="stat"><b>৬৪</b><small>জেলায় ডেলিভারি</small></div>
       </div>
-
-      <!-- Book 3 -->
-      <div class="product-card" id="prod-card-3">
-        <div class="product-book-visual" style="background: linear-gradient(135deg, #5B21B6 0%, #3B0764 100%);">
-          <span style="font-size: 11px; font-family: var(--font-mono); color: var(--gold);">MATHEMATICS</span>
-          <div style="font-family: var(--font-display); font-weight: 700; font-size: 18px;">মূলনীতি<br><span style="font-size:12px; font-weight:normal; opacity:0.8;">উচ্চতর গণিত</span></div>
-          <span style="font-size: 10px; opacity:0.7;">ড. রফিকুল ইসলাম</span>
-        </div>
-        <div class="product-details">
-          <div>
-            <h3 class="product-name">উচ্চতর গণিত হ্যাকস</h3>
-            <p class="product-desc">ভিন্নধর্মী সূত্রাবলি মুখস্থ করা ছাড়া সমাধান করার সহজ লজিক্যাল গাইড।</p>
-          </div>
-          <div class="product-price">
-            <span class="prod-price-old">৳৬৮০</span>
-            <span class="prod-price-new">৳৪৮০</span>
-          </div>
-          <div class="cart-control-wrapper">
-            <button class="btn btn-secondary" style="width: 100%;" onclick="addToCart(3)" id="add-btn-3">কার্টে যোগ করুন</button>
-            <div class="qty-selector" id="qty-sel-3">
-              <button class="qty-btn" onclick="updateQty(3, -1)">-</button>
-              <span class="qty-val" id="qty-val-3">0</span>
-              <button class="qty-btn" onclick="updateQty(3, 1)">+</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Book 4 -->
-      <div class="product-card" id="prod-card-4">
-        <div class="product-book-visual" style="background: linear-gradient(135deg, #7A1C1C 0%, #4C0E0E 100%);">
-          <span style="font-size: 11px; font-family: var(--font-mono); color: var(--gold);">BIOLOGY</span>
-          <div style="font-family: var(--font-display); font-weight: 700; font-size: 18px;">মূলনীতি<br><span style="font-size:12px; font-weight:normal; opacity:0.8;">জীববিজ্ঞান</span></div>
-          <span style="font-size: 10px; opacity:0.7;">ড. রফিকুল ইসলাম</span>
-        </div>
-        <div class="product-details">
-          <div>
-            <h3 class="product-name">জীববিজ্ঞান গাইড</h3>
-            <p class="product-desc">সুন্দর ডায়াগ্রাম, গুরুত্বপূর্ণ পয়েন্ট এবং বিগত সালের প্রশ্ন উত্তর বিশ্লেষণ সহ গাইড বুক।</p>
-          </div>
-          <div class="product-price">
-            <span class="prod-price-old">৳৬৬০</span>
-            <span class="prod-price-new">৳৪৭০</span>
-          </div>
-          <div class="cart-control-wrapper">
-            <button class="btn btn-secondary" style="width: 100%;" onclick="addToCart(4)" id="add-btn-4">কার্টে যোগ করুন</button>
-            <div class="qty-selector" id="qty-sel-4">
-              <button class="qty-btn" onclick="updateQty(4, -1)">-</button>
-              <span class="qty-val" id="qty-val-4">0</span>
-              <button class="qty-btn" onclick="updateQty(4, 1)">+</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ============ BENEFITS SECTION ============ -->
-<section class="benefits">
-  <div class="wrap">
-    <div class="section-header">
-      <span class="section-label">বইয়ের বৈশিষ্ট্য</span>
-      <h2 class="section-title">কেন আমাদের একাডেমিক বইগুলো অনন্য?</h2>
     </div>
 
-    <div class="benefit-grid">
-      <div class="benefit-card">
-        <div class="benefit-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-        </div>
-        <h3 class="benefit-title">সহজ ভাষায় ব্যাখ্যা</h3>
-        <p class="benefit-text">কোনো জটিল পরিভাষা ছাড়াই একদম সহজ ও সাবলীল ভাষায় প্রতিটি বিষয় সুন্দরভাবে আলোচনা করা হয়েছে।</p>
-      </div>
-
-      <div class="benefit-card">
-        <div class="benefit-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-        </div>
-        <h3 class="benefit-title">প্রশ্ন-উত্তর ও সমাধান</h3>
-        <p class="benefit-text">পরীক্ষায় কমন উপযোগী গুরুত্বপূর্ণ প্রশ্ন এবং সেগুলোর নির্ভুল ও সহজ সমাধান প্রতিটি অধ্যায়ে যুক্ত করা হয়েছে।</p>
-      </div>
-
-      <div class="benefit-card">
-        <div class="benefit-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        </div>
-        <h3 class="benefit-title">রিভিশন গাইড</h3>
-        <p class="benefit-text">পরীক্ষার আগের রাতে দ্রুত রিভিশন দেওয়ার জন্য অধ্যায়ের শেষে এক পৃষ্ঠার চমৎকার সংক্ষিপ্ত শিট দেওয়া রয়েছে।</p>
+    <div class="stage">
+      <div class="stage-blob"></div>
+      <div class="hero-covers">
+        <div class="hero-cover"><img src="books/book-1.jpeg" alt="Book" loading="lazy"></div>
+        <div class="hero-cover"><img src="books/book-2.jpeg" alt="Book" loading="lazy"></div>
+        <div class="hero-cover"><img src="books/book-3.jpeg" alt="Book" loading="lazy"></div>
+        <div class="hero-cover"><img src="books/book-4.png" alt="Book" loading="lazy"></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ CHECKOUT & ORDER FORM SECTION ============ -->
-<section class="order-section" id="order-form-container">
-  <div class="wrap">
-    <div class="section-header">
-      <span class="section-label">অর্ডার প্রসেস</span>
-      <h2 class="section-title">কার্ট ও ডেলিভারি তথ্য ফর্ম</h2>
+<!-- TRUST STRIP -->
+<section class="trust">
+  <div class="container">
+    <div class="trust-item"><span class="ic"><i class="fas fa-shield-halved"></i></span><div><div class="t1">১০০% অরিজিনাল বই</div><div class="t2">নির্ভরযোগ্য ও বিশ্বস্ত</div></div></div>
+    <div class="trust-item"><span class="ic"><i class="fas fa-check"></i></span><div><div class="t1">সেরা মানের বই</div><div class="t2">প্রিমিয়াম ও আপডেটেড</div></div></div>
+    <div class="trust-item accent"><span class="ic"><i class="fas fa-truck"></i></span><div><div class="t1">হোম ডেলিভারি</div><div class="t2">সারা বাংলাদেশে</div></div></div>
+    <div class="trust-item accent"><span class="ic"><i class="fas fa-bangladeshi-taka-sign"></i></span><div><div class="t1">ক্যাশ অন ডেলিভারি</div><div class="t2">চেক করে টাকা দিন</div></div></div>
+    <div class="trust-item accent"><span class="ic"><i class="fas fa-graduation-cap"></i></span><div><div class="t1">শিক্ষার্থীদের আস্থা</div><div class="t2">হাজারো খুশি শিক্ষার্থী</div></div></div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" style="justify-content:center;">শপ বাই ক্যাটাগরি</div>
+      <h2>তোমার লক্ষ্য অনুযায়ী <span>বই বেছে নাও</span></h2>
+      <p>মেডিকেল, ভার্সিটি ও ইঞ্জিনিয়ারিং ভর্তি পরীক্ষার জন্য প্রস্তুতকৃত সম্পূর্ণ বই কালেকশন।</p>
     </div>
-
-    <div class="order-container">
-      
-      <!-- Interactive Shopping Cart Side -->
-      <div class="order-info">
-        <div class="cart-header">
-          <h3>আপনার শপিং কার্ট</h3>
-          <p style="opacity: 0.8; font-size:14px;">আপনি যে বইগুলো সিলেক্ট করেছেন তা নিচে দেখা যাচ্ছে।</p>
+    <div class="cats">
+      <div class="cat-card">
+        <div class="cat-card-top">
+          <div class="ic-wrap"><i class="fas fa-stethoscope"></i></div>
+          <div class="cat-label">
+            <h3>মেডিকেল বই</h3>
+            <span class="count-tag">৬৫+ বই</span>
+          </div>
         </div>
-
-        <div class="cart-empty-msg" id="empty-cart-message">
-          আপনার কার্ট বর্তমানে খালি আছে। ওপরের বুক কালেকশন থেকে অন্তত ১টি বই কার্টে যোগ করুন।
-        </div>
-
-        <div class="cart-items-list" id="cart-items-container" style="display: none;">
-          <!-- Cart items injected via JavaScript -->
-        </div>
-        
-        <div class="cart-total-box">
-          <span class="total-label">সর্বমোট মূল্য:</span>
-          <span class="total-price" id="cart-total-price">৳০</span>
-        </div>
-        
-        <div style="margin-top: 25px;">
-          <ul class="order-bullets" style="margin-bottom:0; font-size:14px; opacity:0.8;">
-            <li>সারাদেশে ক্যাশ অন ডেলিভারি (হাতে পেয়ে টাকা দিন)</li>
-            <li>৩-৫ কর্মদিবসের মধ্যে দ্রুত ডেলিভারি</li>
-          </ul>
+        <div class="cat-body">
+          <p>MBBS/BDS ভর্তি পরীক্ষার সকল বিষয়ের বই, প্রশ্নব্যাংক ও মডেল টেস্ট। সম্পূর্ণ সিলেবাস অনুযায়ী আপডেটেড কনটেন্ট।</p>
+          <a class="explore" href="#"><i class="fas fa-arrow-right"></i> বিস্তারিত দেখুন</a>
         </div>
       </div>
-
-      <!-- Shipping Information Form -->
-      <div class="order-form-container">
-        <h3 class="form-title">ডেলিভারির জন্য আপনার তথ্য দিন</h3>
-        <form onsubmit="sendOrderToWhatsApp(event)">
-          <div class="form-group">
-            <label class="form-label" for="cust-name">আপনার নাম *</label>
-            <input class="form-control" type="text" id="cust-name" required placeholder="যেমন: আরিফুর রহমান">
+      <div class="cat-card">
+        <div class="cat-card-top">
+          <div class="ic-wrap"><i class="fas fa-gear"></i></div>
+          <div class="cat-label">
+            <h3>ইঞ্জিনিয়ারিং বই</h3>
+            <span class="count-tag">৪৮+ বই</span>
           </div>
-
-          <div class="form-group">
-            <label class="form-label" for="cust-phone">মোবাইল নম্বর *</label>
-            <input class="form-control" type="tel" id="cust-phone" required placeholder="যেমন: 01XXXXXXXXX">
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="cust-address">পূর্ণাঙ্গ ঠিকানা *</label>
-            <input class="form-control" type="text" id="cust-address" required placeholder="যেমন: বাসা নং, রোড নং, এলাকার নাম">
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label" for="cust-thana">থানা *</label>
-              <input class="form-control" type="text" id="cust-thana" required placeholder="যেমন: ধানমন্ডি">
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="cust-district">জেলা *</label>
-              <input class="form-control" type="text" id="cust-district" required placeholder="যেমন: ঢাকা">
-            </div>
-          </div>
-
-          <button class="btn btn-secondary" style="width: 100%; margin-top: 15px;" type="submit">
-            অর্ডার নিশ্চিত করতে সাবমিট করুন
-          </button>
-        </form>
+        </div>
+        <div class="cat-body">
+          <p>BUET সহ সকল ইঞ্জিনিয়ারিং বিশ্ববিদ্যালয় ভর্তির সম্পূর্ণ প্রস্তুতি। ফিজিক্স, কেমিস্ট্রি, ম্যাথ ও ইংরেজি কভারেজ।</p>
+          <a class="explore" href="#"><i class="fas fa-arrow-right"></i> বিস্তারিত দেখুন</a>
+        </div>
       </div>
-
+      <div class="cat-card">
+        <div class="cat-card-top">
+          <div class="ic-wrap"><i class="fas fa-graduation-cap"></i></div>
+          <div class="cat-label">
+            <h3>ভার্সিটি বই</h3>
+            <span class="count-tag">৮০+ বই</span>
+          </div>
+        </div>
+        <div class="cat-body">
+          <p>'ক', 'খ', 'গ' ইউনিটসহ সকল পাবলিক বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক ও গাইড। বিজ্ঞান, ব্যবসায় ও মানবিক সব ইউনিট।</p>
+          <a class="explore" href="#"><i class="fas fa-arrow-right"></i> বিস্তারিত দেখুন</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============ FAQ SECTION ============ -->
-<section class="faq">
-  <div class="wrap">
-    <div class="section-header">
-      <span class="section-label">জিজ্ঞাসা</span>
-      <h2 class="section-title">সচরাচর প্রশ্ন ও উত্তর</h2>
+<!-- COMBO PACK -->
+<section id="combos" style="padding-bottom:0;">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" style="justify-content:center;">স্পেশাল প্যাকেজ</div>
+      <h2>কম্বো <span>প্যাকেজ</span></h2>
+      <p>একসাথে কিনুন, বেশি সাশ্রয় করুন। নিচে প্রতিটি প্যাকেজের বিস্তারিত দেখুন।</p>
+    </div>
+    <div class="combo-grid" id="combosGrid"></div>
+  </div>
+</section>
+
+<!-- COMBO MODALS CONTAINER (rendered by JS) -->
+<div id="comboModalsContainer"></div>
+
+<!-- POPULAR BOOKS -->
+<section class="bg-alt" id="books">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" style="justify-content:center;">বেস্ট সেলার</div>
+      <h2>আমাদের <span>জনপ্রিয়</span> বই</h2>
+      <p>শিক্ষার্থীদের সবচেয়ে বেশি পছন্দের ও সর্বোচ্চ বিক্রিত বইগুলো।</p>
+    </div>
+    <div class="books-grid" id="booksGrid"></div>
+    <div class="view-all-wrap">
+      <a class="btn-outline-navy" href="details.html?book=1">সকল বই দেখুন →</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" style="justify-content:center;">আমাদের বৈশিষ্ট্য</div>
+      <h2>কেন <span>REXORA</span> বেছে নেবে?</h2>
+      <p>৪৫ বছর ধরে শিক্ষার্থীদের পাশে থেকে গড়ে তোলা বিশ্বাস।</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card"><div class="ic"><i class="fas fa-shield-halved"></i></div><h4>১০০% অরিজিনাল বই</h4><p>প্রতিটি বই সরাসরি প্রকাশক থেকে সংগ্রহ করা, কোনো নকল নয়।</p></div>
+      <div class="why-card"><div class="ic"><i class="fas fa-rotate"></i></div><h4>আপডেটেড সিলেবাস</h4><p>প্রতি বছর নতুন প্রশ্নপত্র ও সিলেবাস অনুযায়ী কনটেন্ট আপডেট।</p></div>
+      <div class="why-card"><div class="ic"><i class="fas fa-truck"></i></div><h4>দ্রুত হোম ডেলিভারি</h4><p>সারা বাংলাদেশে ২-৪ কার্যদিবসের মধ্যে বই পৌঁছে যাবে।</p></div>
+      <div class="why-card"><div class="ic"><i class="fas fa-comment"></i></div><h4>ডেডিকেটেড সাপোর্ট</h4><p>অর্ডার নিয়ে যেকোনো প্রশ্নে ফোন বা হোয়াটসঅ্যাপে সরাসরি সহায়তা।</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOMER REVIEWS -->
+<section class="bg-alt" id="reviews">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" style="justify-content:center;">শিক্ষার্থীদের মতামত</div>
+      <h2>কাস্টমার <span>রিভিউ</span></h2>
+      <p>হাজারো শিক্ষার্থী রেক্সোরার বই পড়ে তাদের প্রস্তুতি সম্পন্ন করেছে — তাদেরই কিছু মতামত।</p>
     </div>
 
-    <div class="faq-container">
+    <div class="review-drag-wrap" id="reviewDragWrap">
+      <div class="review-drag-track" id="reviewDragTrack">
+        <img src="review/1.png" alt="Review 1" loading="lazy">
+        <img src="review/2.png" alt="Review 2" loading="lazy">
+        <img src="review/3.png" alt="Review 3" loading="lazy">
+        <img src="review/4.png" alt="Review 4" loading="lazy">
+        <img src="review/5.png" alt="Review 5" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO ORDER -->
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" style="justify-content:center;">সহজ প্রক্রিয়া</div>
+      <h2>কিভাবে <span>অর্ডার</span> করবেন</h2>
+      <p>মাত্র ৪টি সহজ ধাপে তোমার পছন্দের বই ঘরে বসেই পেয়ে যাও।</p>
+    </div>
+    <div class="steps">
+      <div class="step-line"></div>
+      <div class="step"><div class="num">১</div><h4>বই বেছে নাও</h4><p>ক্যাটাগরি থেকে তোমার প্রয়োজনীয় বই খুঁজে বের করো।</p></div>
+      <div class="step"><div class="num">২</div><h4>অর্ডার করো</h4><p>নাম, ঠিকানা ও ফোন নাম্বার দিয়ে অর্ডার কনফার্ম করো।</p></div>
+      <div class="step"><div class="num">৩</div><h4>হোম ডেলিভারি</h4><p>সারা বাংলাদেশে ২-৪ কার্যদিবসের মধ্যে বই পৌঁছে যাবে।</p></div>
+      <div class="step"><div class="num">৪</div><h4>চেক করে পেমেন্ট</h4><p>বই হাতে পেয়ে চেক করে ক্যাশ অন ডেলিভারিতে টাকা দাও।</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="bg-alt" id="faq">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" style="justify-content:center;">প্রায়শই জিজ্ঞাসিত প্রশ্ন</div>
+      <h2>কোনো <span>প্রশ্ন</span> আছে?</h2>
+      <p>শিক্ষার্থীদের সবচেয়ে বেশি জিজ্ঞাসিত প্রশ্নের উত্তর এখানে দেওয়া হলো।</p>
+    </div>
+    <div class="faq-wrap">
+      <div class="faq-item open">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>বই কি সত্যিই ১০০% অরিজিনাল?</span><span class="plus">+</span></div>
+        <div class="faq-a"><p>হ্যাঁ, আমাদের সকল বই সরাসরি প্রকাশক ও অনুমোদিত পরিবেশক থেকে সংগ্রহ করা হয়, তাই প্রতিটি বই ১০০% অরিজিনাল।</p></div>
+      </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
-          ডেলিভারি চার্জ কত এবং কীভাবে পেমেন্ট করব?
-          <span class="faq-icon">+</span>
-        </button>
-        <div class="faq-a">
-          সারাদেশে ক্যাশ অন ডেলিভারি (Cash on Delivery) সুবিধা রয়েছে। অর্থাৎ, বই হাতে পাওয়ার পর ডেলিভারি ম্যানের কাছে টাকা পরিশোধ করতে পারবেন। ডেলিভারি চার্জ অর্ডারের সময় জানিয়ে দেওয়া হবে।
-        </div>
+        <div class="faq-q" onclick="toggleFaq(this)"><span>ডেলিভারি পেতে কত দিন সময় লাগে?</span><span class="plus">+</span></div>
+        <div class="faq-a"><p>ঢাকার ভেতরে সাধারণত ১-২ কার্যদিবস এবং ঢাকার বাইরে ২-৪ কার্যদিবসের মধ্যে বই পৌঁছে যায়।</p></div>
       </div>
-
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
-          অর্ডার করার কতদিনের মধ্যে বই পাবো?
-          <span class="faq-icon">+</span>
-        </button>
-        <div class="faq-a">
-          সাধারণত ঢাকা সিটির ভেতরে ২৪ থেকে ৪৮ ঘণ্টার মধ্যে এবং ঢাকা সিটির বাইরে দেশের যেকোনো প্রান্তে ৩ থেকে ৫ কর্মদিবসের মধ্যে বই ডেলিভারি করা হয়।
-        </div>
+        <div class="faq-q" onclick="toggleFaq(this)"><span>ক্যাশ অন ডেলিভারি কিভাবে কাজ করে?</span><span class="plus">+</span></div>
+        <div class="faq-a"><p>অর্ডার করার পর কোনো অগ্রিম পেমেন্ট লাগে না। বই হাতে পেয়ে ভালোভাবে চেক করে ডেলিভারি ম্যানকে টাকা পরিশোধ করতে পারবে।</p></div>
       </div>
-
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">
-          বইয়ের ছেঁড়া বা প্রিন্টিংয়ে সমস্যা থাকলে কী করব?
-          <span class="faq-icon">+</span>
-        </button>
-        <div class="faq-a">
-          বই পাওয়ার পর যদি কোনো পৃষ্ঠায় প্রিন্টিং বা বাঁধাইয়ে বড় ধরনের ত্রুটি দেখতে পান, আমাদের ৭ দিনের মধ্যে জানালে আমরা সম্পূর্ণ ফ্রিতে আপনাকে নতুন কপি পাঠিয়ে দেবো।
-        </div>
+        <div class="faq-q" onclick="toggleFaq(this)"><span>বই ফেরত বা পরিবর্তন করা যাবে কি?</span><span class="plus">+</span></div>
+        <div class="faq-a"><p>ছাপার ত্রুটি বা ভুল বই পাঠানো হলে ডেলিভারির ৩ দিনের মধ্যে জানালে বিনামূল্যে পরিবর্তন করে দেওয়া হয়।</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>একসাথে একাধিক বই অর্ডার করা যাবে?</span><span class="plus">+</span></div>
+        <div class="faq-a"><p>হ্যাঁ, একই অর্ডারে যত খুশি বই যোগ করতে পারবে, একসাথে ডেলিভারি চার্জও কমে আসবে।</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ FOOTER ============ -->
+<!-- FOOTER -->
 <footer>
-  <div class="wrap">
-    <div class="brand">মূলনীতি বুক সিরিজ</div>
-    <p>একাডেমিক প্রকাশনী — মানসম্মত শিক্ষা সহায়িকা</p>
-    <p style="margin-top: 20px; font-size: 13px; opacity: 0.5;">© ২০২৬ সর্বস্বত্ব সংরক্ষিত</p>
+  <div class="container">
+    <div class="foot-inner">
+      <div class="foot-brand">
+        <div class="logo-badge">R</div>
+        <div>
+          <div class="l1">REXORA</div>
+          <div class="l2">ADMISSION BOOKS</div>
+          <div class="tag">Medical &amp; Varsity Admission Books</div>
+        </div>
+      </div>
+      <div class="foot-mid">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <span class="pay-badge"><img src="https://freelogopng.com/images/all_img/1656227518bkash-logo-png.png" alt="bKash" style="height:22px;width:auto;display:block;"></span>
+      </div>
+      <div class="foot-info">
+        <a href="tel:01610877031"><i class="fas fa-phone"></i> 01610-877031</a>
+        <a href="mailto:rexoraadbooks@gmail.com"><i class="fas fa-envelope"></i> rexoraadbooks@gmail.com</a>
+      </div>
+    </div>
+    <div class="foot-bottom">© ২০২৬ REXORA. All rights reserved. Developed by <a href="https://emonshah.com" target="_blank" style="color:var(--orange);text-decoration:none;">Emon Shah</a>.</div>
   </div>
 </footer>
 
-<!-- ============ FLOATING WHATSAPP BUTTON ============ -->
-<!-- TODO: 8801XXXXXXXXX এর জায়গায় আপনার নিজের হোয়াটসঅ্যাপ নম্বরটি বসিয়ে দিন -->
-<a class="floating-wp" href="https://wa.me/8801XXXXXXXXX?text=আসসালামু%20আলাইকুম%2C%20আমি%20আপনাদের%20বইগুলো%20সম্পর্কে%20জানতে%20চাই।" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-<i class="fa-brands fa-whatsapp" style="font-size: 32px; color: #FFFFFF;"></i>
-</a>
-
-<!-- Sticky Floating Cart Indicator for Mobile / scrolls to cart -->
-<a class="floating-cart-badge" href="#order-form-container" id="sticky-cart-bar">
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-  <span>কার্ট: <span id="cart-item-count">0</span>টি বই</span>
-</a>
-
 <script>
-  // Book Data Configuration
-  const books = [
-    { id: 1, name: "পদার্থবিজ্ঞান গাইড", price: 490 },
-    { id: 2, name: "রসায়ন বিজ্ঞান গাইড", price: 450 },
-    { id: 3, name: "উচ্চতর গণিত হ্যাকস", price: 480 },
-    { id: 4, name: "জীববিজ্ঞান গাইড", price: 470 }
-  ];
+  function toggleFaq(el){
+    var item = el.parentElement;
+    var wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(function(f){ f.classList.remove('open'); });
+    if(!wasOpen){ item.classList.add('open'); }
+  }
+  // Mobile menu toggle
+  var menuToggle = document.getElementById('menuToggle');
+  var navLinks = document.getElementById('navLinks');
+  var navOverlay = document.getElementById('navOverlay');
+  function closeMobileNav(){
+    if(navLinks) navLinks.classList.remove('open');
+    if(navOverlay) navOverlay.classList.remove('active');
+  }
+  if(menuToggle && navLinks){
+    menuToggle.addEventListener('click', function(){
+      navLinks.classList.toggle('open');
+      if(navOverlay) navOverlay.classList.toggle('active');
+    });
+    navLinks.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', closeMobileNav);
+    });
+  }
+  if(navOverlay){
+    navOverlay.addEventListener('click', closeMobileNav);
+  }
+  var allBooks = []; // will hold book data for combo modals
 
-  // Cart State Management
-  let cart = {};
-
-  function addToCart(id) {
-    // Set initial quantity to 1
-    cart[id] = 1;
-    
-    // Toggle visual buttons
-    document.getElementById(`add-btn-${id}`).style.display = 'none';
-    document.getElementById(`qty-sel-${id}`).style.display = 'flex';
-    document.getElementById(`qty-val-${id}`).textContent = '1';
-    
-    updateCartDisplay();
+  function openComboModal(id){
+    var el = document.getElementById('comboModal' + id);
+    if(el){ el.classList.add('active'); document.body.style.overflow = 'hidden'; }
+  }
+  function closeComboModal(id){
+    var el = document.getElementById('comboModal' + id);
+    if(el){ el.classList.remove('active'); document.body.style.overflow = ''; }
   }
 
-  function updateQty(id, change) {
-    if (!cart[id]) return;
+  // Drag-to-slide + Auto-slide reviews
+  (function(){
+    var wrap = document.getElementById('reviewDragWrap');
+    var track = document.getElementById('reviewDragTrack');
+    var isDown = false, startX, scrollLeft;
+    var autoInterval;
 
-    const newQty = cart[id] + change;
-    
-    if (newPageQtyCheck(id, newQty)) {
-      cart[id] = newQty;
-      document.getElementById(`qty-val-${id}`).textContent = newQty;
-    } else {
-      // Remove from cart if quantity falls to 0
-      delete cart[id];
-      document.getElementById(`qty-sel-${id}`).style.display = 'none';
-      document.getElementById(`add-btn-${id}`).style.display = 'block';
-    }
-    
-    updateCartDisplay();
-  }
-
-  function newPageQtyCheck(id, qty) {
-    return qty > 0;
-  }
-
-  function updateCartDisplay() {
-    const cartContainer = document.getElementById('cart-items-container');
-    const emptyMsg = document.getElementById('empty-cart-message');
-    const totalPriceEl = document.getElementById('cart-total-price');
-    const floatingCart = document.getElementById('sticky-cart-bar');
-    const cartItemCount = document.getElementById('cart-item-count');
-
-    const cartKeys = Object.keys(cart);
-    
-    let total = 0;
-    let totalItems = 0;
-    cartContainer.innerHTML = '';
-
-    if (cartKeys.length === 0) {
-      emptyMsg.style.display = 'block';
-      cartContainer.style.display = 'none';
-      totalPriceEl.textContent = '৳০';
-      floatingCart.style.display = 'none';
-      return;
+    function autoSlide(){
+      var maxScroll = track.scrollWidth - wrap.clientWidth;
+      if(wrap.scrollLeft >= maxScroll - 2){
+        wrap.scrollLeft = 0;
+      } else {
+        wrap.scrollLeft += 0.8;
+      }
     }
 
-    emptyMsg.style.display = 'none';
-    cartContainer.style.display = 'block';
+    function startAuto(){ autoInterval = setInterval(autoSlide, 20); }
+    function stopAuto(){ clearInterval(autoInterval); }
 
-    cartKeys.forEach(id => {
-      const book = books.find(b => b.id == id);
-      const qty = cart[id];
-      const subtotal = book.price * qty;
-      total += subtotal;
-      totalItems += qty;
-
-      // Injects HTML dynamically into cart side container
-      const itemRow = document.createElement('div');
-      itemRow.className = 'cart-item-row';
-      itemRow.innerHTML = `
-        <div class="cart-item-info">
-          <span class="cart-item-name">${book.name}</span>
-          <span class="cart-item-qty">${qty} কপি × ৳${book.price}</span>
-        </div>
-        <span class="cart-item-subtotal">৳${subtotal}</span>
-      `;
-      cartContainer.appendChild(itemRow);
+    wrap.addEventListener('mousedown', function(e){
+      stopAuto();
+      isDown = true;
+      startX = e.pageX - wrap.offsetLeft;
+      scrollLeft = wrap.scrollLeft;
+    });
+    wrap.addEventListener('mouseleave', function(){ isDown = false; });
+    wrap.addEventListener('mouseup', function(){ isDown = false; startAuto(); });
+    wrap.addEventListener('mousemove', function(e){
+      if(!isDown) return;
+      e.preventDefault();
+      var x = e.pageX - wrap.offsetLeft;
+      var walk = (x - startX) * 1.5;
+      wrap.scrollLeft = scrollLeft - walk;
     });
 
-    // Update Totals
-    totalPriceEl.textContent = `৳${total}`;
-    
-    // Manage floating badge at the bottom-left
-    if (totalItems > 0) {
-      floatingCart.style.display = 'flex';
-      cartItemCount.textContent = totalItems;
+    wrap.addEventListener('touchstart', function(e){
+      stopAuto();
+      isDown = true;
+      startX = e.touches[0].pageX - wrap.offsetLeft;
+      scrollLeft = wrap.scrollLeft;
+    }, {passive:true});
+    wrap.addEventListener('touchend', function(){ isDown = false; startAuto(); });
+    wrap.addEventListener('touchmove', function(e){
+      if(!isDown) return;
+      var x = e.touches[0].pageX - wrap.offsetLeft;
+      var walk = (x - startX) * 1.5;
+      wrap.scrollLeft = scrollLeft - walk;
+    }, {passive:true});
+
+    startAuto();
+  })();
+
+  // Combo add to cart
+  function addComboToCart(name, price, img){
+    var cart = JSON.parse(localStorage.getItem('rexoraCart')) || [];
+    price = Number(price);
+    var existing = cart.find(function(item){ return item.name === name; });
+    if(existing){
+      existing.qty++;
     } else {
-      floatingCart.style.display = 'none';
+      cart.push({name:name, price:price, img:'combo/' + img, qty:1, type:'combo'});
     }
+    localStorage.setItem('rexoraCart', JSON.stringify(cart));
+    updateCartCount();
+    flyToCart('combo/' + img, document.querySelector('.cart'));
+    showToast(name + ' added to cart!');
   }
 
-  // FAQ Accordion Logic
-  function toggleFaq(btn) {
-    const item = btn.closest('.faq-item');
-    const isActive = item.classList.contains('active');
-    
-    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
-    
-    if (!isActive) {
-      item.classList.add('active');
-    }
+  // Toast helper
+  function showToast(msg){
+    var t = document.createElement('div');
+    t.style.cssText = 'position:fixed;bottom:30px;right:30px;background:var(--navy);color:#fff;padding:14px 22px;border-radius:12px;font-size:14px;font-weight:600;z-index:200;box-shadow:0 10px 30px -8px rgba(0,0,0,.3);opacity:0;transform:translateY(10px);transition:all .3s;max-width:300px;';
+    t.innerHTML = '<i class="fas fa-check-circle" style="color:var(--orange);margin-right:8px;"></i> ' + msg;
+    document.body.appendChild(t);
+    requestAnimationFrame(function(){ t.style.opacity = '1'; t.style.transform = 'translateY(0)'; });
+    setTimeout(function(){ t.style.opacity = '0'; t.style.transform = 'translateY(10px)'; setTimeout(function(){ t.remove(); }, 300); }, 2000);
   }
-
-  // WhatsApp Order Submission Logic for Multiple Products
-  function sendOrderToWhatsApp(event) {
-    event.preventDefault();
-
-    // Check if cart is empty
-    const cartKeys = Object.keys(cart);
-    if (cartKeys.length === 0) {
-      alert("অনুগ্রহ করে বুক কালেকশন থেকে অন্তত ১টি বই কার্টে যোগ করুন!");
-      return;
-    }
-
-    const name = document.getElementById('cust-name').value;
-    const phone = document.getElementById('cust-phone').value;
-    const address = document.getElementById('cust-address').value;
-    const thana = document.getElementById('cust-thana').value;
-    const district = document.getElementById('cust-district').value;
-    
-    // TODO: 8801XXXXXXXXX এর জায়গায় আপনার নিজের মোবাইল নম্বরটি বসান (অবশ্যই কান্ট্রি কোড 88 সহ)
-    const myWpNumber = "8801610877031";
-
-    // Format books selected for order list text
-    let booksListText = "";
-    let grandTotal = 0;
-    cartKeys.forEach(id => {
-      const book = books.find(b => b.id == id);
-      const qty = cart[id];
-      const subtotal = book.price * qty;
-      grandTotal += subtotal;
-      booksListText += `📖 *${book.name}* (${qty} কপি) — ৳${subtotal}\n`;
+  function flyToCart(imgSrc, targetEl){
+    var rect = targetEl.getBoundingClientRect();
+    var fly = document.createElement('img');
+    fly.src = imgSrc;
+    fly.className = 'fly-to-cart';
+    fly.style.width = '64px';
+    fly.style.height = '64px';
+    fly.style.objectFit = 'cover';
+    fly.style.left = (rect.left + rect.width / 2 - 32) + 'px';
+    fly.style.top = (rect.top + rect.height / 2 - 32) + 'px';
+    document.body.appendChild(fly);
+    requestAnimationFrame(function(){
+      fly.style.left = rect.left + 'px';
+      fly.style.top = rect.top + 'px';
+      fly.style.width = '32px';
+      fly.style.height = '32px';
     });
-
-    // মেসেজের ফরম্যাট তৈরি করুন
-    const textMessage = `আসসালামু আলাইকুম, আমি একাডেমিক বুক সিরিজ থেকে নিচের বইগুলো অর্ডার করতে চাই।\n\n` +
-                        `🛒 *অর্ডারকৃত বইসমূহ:*\n` +
-                        `-----------------------\n` +
-                        `${booksListText}` +
-                        `💵 *সর্বমোট মূল্য:* ৳${grandTotal}\n` +
-                        `-----------------------\n\n` +
-                        `📦 *ডেলিভারি তথ্য:*\n` +
-                        `👤 *নাম:* ${name}\n` +
-                        `📞 *মোবাইল:* ${phone}\n` +
-                        `🏠 *ঠিকানা:* ${address}\n` +
-                        `📍 *থানা:* ${thana}\n` +
-                        `🗺️ *জেলা:* ${district}\n` +
-                        `-----------------------\n\n` +
-                        `অনুগ্রহ করে আমার অর্ডারটি কনফার্ম করুন। ধন্যবাদ!`;
-
-    // হোয়াটসঅ্যাপ লিংক তৈরি
-    const encodedMessage = encodeURIComponent(textMessage);
-    const whatsappUrl = `https://wa.me/${myWpNumber}?text=${encodedMessage}`;
-
-    // নতুন ট্যাবে হোয়াটসঅ্যাপ ওপেন করা
-    window.open(whatsappUrl, '_blank');
+    setTimeout(function(){ fly.remove(); }, 600);
+    if(targetEl){ targetEl.classList.add('cart-bounce'); setTimeout(function(){ targetEl.classList.remove('cart-bounce'); }, 400); }
   }
+
+  // ─── HERO REAL-TIME SEARCH ───
+  var searchInput = document.getElementById('heroSearch');
+  var searchResults = document.getElementById('heroSearchResults');
+  if(searchInput && searchResults){
+    searchInput.addEventListener('input', function(){
+      var q = this.value.trim();
+      if(!q){ searchResults.classList.remove('open'); searchResults.innerHTML = ''; return; }
+      if(/[a-zA-Z]/.test(q)){
+        searchResults.classList.remove('open');
+        searchResults.innerHTML = '<div class="search-no-results">দয়া করে বাংলায় লিখুন</div>';
+        searchResults.classList.add('open');
+        return;
+      }
+      var ql = q.toLowerCase();
+      var matches = booksData.filter(function(b){
+        return b.name.toLowerCase().indexOf(ql) !== -1 || (b.meta || '').toLowerCase().indexOf(ql) !== -1;
+      });
+      if(matches.length === 0){
+        searchResults.innerHTML = '<div class="search-no-results">কোনো বই পাওয়া যায়নি</div>';
+      } else {
+        searchResults.innerHTML = matches.map(function(b){
+          var stars = '';
+          for(var i=1;i<=5;i++) stars += i <= b.rating ? '★' : '☆';
+          return '<div class="search-result-item" data-id="' + b.id + '">'
+            + '<img src="' + b.image + '" alt="' + b.name + '" loading="lazy">'
+            + '<div class="sr-info"><div class="sr-name">' + b.name + '</div><div class="sr-meta">' + b.meta + ' ' + stars + '</div></div>'
+            + '<div class="sr-price">৳ ' + b.price + '</div>'
+          + '</div>';
+        }).join('');
+      }
+      searchResults.classList.add('open');
+    });
+    searchResults.addEventListener('click', function(e){
+      var item = e.target.closest('.search-result-item');
+      if(item){
+        var id = parseInt(item.getAttribute('data-id'));
+        window.location.href = 'details.html?book=' + id;
+      }
+    });
+    document.addEventListener('click', function(e){
+      if(!searchInput.contains(e.target) && !searchResults.contains(e.target)){
+        searchResults.classList.remove('open');
+      }
+    });
+  }
+
+  // Cart helpers
+  function getCart(){ return JSON.parse(localStorage.getItem('rexoraCart')) || []; }
+  function setCart(c){ localStorage.setItem('rexoraCart', JSON.stringify(c)); }
+  function updateCartCount(){
+    var cart = getCart();
+    var total = cart.reduce(function(s,i){ return s + i.qty; }, 0);
+    var el = document.querySelector('.cart .count');
+    if(el) el.textContent = total;
+  }
+
+  // ─── DATA LOADED FROM books.js & combos.js (script tags in head) ───
+  var booksData = window.booksData || [];
+  var combosData = window.combosData || [];
+
+  // ─── RENDER BOOKS ───
+  function renderBooks(){
+    var grid = document.getElementById('booksGrid');
+    if(!grid) return;
+    grid.innerHTML = booksData.map(function(b){
+      var badge = '';
+      if(b.badge === 'sale') badge = '<span class="badge-sale">' + b.badgeText + '</span>';
+      else if(b.badge === 'new') badge = '<span class="badge-new">' + b.badgeText + '</span>';
+      var stars = '';
+      for(var i=1;i<=5;i++) stars += i <= b.rating ? '★' : '☆';
+      var actions = b.stock
+        ? '<div class="card-actions"><button class="btn-cart" data-name="' + b.name.replace(/'/g,"&apos;") + '" data-price="' + b.price + '" data-img="' + b.image + '"><i class="fas fa-cart-plus"></i> Cart</button><a href="details.html?book=' + b.id + '" class="btn-details">Details <i class="fas fa-arrow-right"></i></a></div>'
+        : '<span class="out-of-stock">স্টকে নেই</span>';
+      return '<div class="book-card"><div class="cover-wrap"><img src="' + b.image + '" alt="' + b.name + '" loading="lazy">' + badge + '</div><div class="card-body"><div class="name">' + b.name + '</div><div class="meta">' + b.meta + '</div><div class="mini-stars">' + stars + '<span>(' + b.reviews + ')</span></div><div class="price"><span class="cur">৳ ' + b.price + '</span><span class="old">৳ ' + b.oldPrice + '</span></div>' + actions + '</div></div>';
+    }).join('');
+  }
+
+  // ─── RENDER COMBOS ───
+  function renderCombos(){
+    var grid = document.getElementById('combosGrid');
+    var modals = document.getElementById('comboModalsContainer');
+    if(!grid) return;
+
+    grid.innerHTML = combosData.map(function(c){
+      var icon = c.badge === 'gift' ? 'fa-gift' : 'fa-star';
+      var titleHtml = c.title.replace('কম্বো প্যাক','<span>কম্বো প্যাক</span>').replace('মেগা প্যাক','<span>মেগা প্যাক</span>');
+      return '<div class="combo-card"><div class="combo-card-top" style="background:' + c.bgGradient + '"><span class="combo-badge"><i class="fas ' + icon + '"></i> ' + c.badgeText + '</span><img src="' + c.image + '" alt="' + c.name + '" loading="lazy"></div><div class="combo-card-body"><h3>' + titleHtml + '</h3><p>' + c.subtitle + '</p><div class="combo-card-price"><span class="cur">৳ ' + c.price + '</span><span class="old">৳ ' + c.oldPrice + '</span></div><div class="combo-card-actions"><button class="combo-btn-order" onclick="addComboToCart(\'' + c.name + '\',' + c.price + ',\'' + c.image.replace('combo/','') + '\')"><i class="fas fa-shopping-cart"></i> অর্ডার করুন</button><a href="combo-details.html?combo=' + c.id + '" class="combo-btn-details" style="text-decoration:none;"><i class="fas fa-eye"></i> বিস্তারিত</a></div></div></div>';
+    }).join('');
+
+    if(modals){
+      modals.innerHTML = combosData.map(function(c){
+        return '<div class="combo-modal-overlay" id="comboModal' + c.id + '"><div class="combo-modal"><button class="combo-modal-close" onclick="closeComboModal(' + c.id + ')">✕</button><h2>' + c.title + '</h2><p class="sub">এই প্যাকেজে মোট ' + c.books.length + 'টি বই রয়েছে। নিচে বইগুলোর তালিকা দেওয়া হলো:</p><div class="combo-modal-books">' + c.books.map(function(bid){
+          var b = booksData.find(function(bb){ return bb.id === bid; });
+          if(!b) return '<div class="combo-modal-book"><div class="mname">বই ' + bid + '</div></div>';
+          return '<div class="combo-modal-book"><img src="' + b.image + '" alt="' + b.name + '" loading="lazy"><div class="mname">' + b.name + '</div></div>';
+        }).join('') + '</div><div style="text-align:center;margin-top:24px;"><button class="combo-btn-order" style="display:inline-flex;" onclick="addComboToCart(\'' + c.name + '\',' + c.price + ',\'' + c.image.replace('combo/','') + '\')"><i class="fas fa-cube"></i> ' + c.name + ' অর্ডার করুন</button></div></div></div>';
+      }).join('');
+
+      combosData.forEach(function(c){
+        var el = document.getElementById('comboModal' + c.id);
+        if(el) el.addEventListener('click', function(e){ if(e.target === this) closeComboModal(c.id); });
+      });
+    }
+  }
+  renderBooks();
+  renderCombos();
+
+  // Event delegation for ALL .btn-cart buttons (including dynamically rendered)
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('.btn-cart');
+    if(!btn) return;
+    e.preventDefault();
+    var name = btn.getAttribute('data-name');
+    var price = parseInt(btn.getAttribute('data-price')) || 0;
+    var img = btn.getAttribute('data-img') || '';
+
+    var cart = getCart();
+    var existing = cart.find(function(item){ return item.name === name; });
+    if(existing){ existing.qty++; }
+    else { cart.push({name:name, price:price, img:img, qty:1}); }
+    setCart(cart);
+    updateCartCount();
+    flyToCart(img, document.querySelector('.cart'));
+    showToast(name + ' added to cart!');
+  });
+
+  updateCartCount();
 </script>
 
+<a href="https://wa.me/8801610877031" target="_blank" class="wa-float" aria-label="WhatsApp">
+  <span class="pulse"></span>
+  <i class="fab fa-whatsapp"></i>
+</a>
 </body>
 </html>

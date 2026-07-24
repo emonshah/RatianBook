@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Combo Details — REXORA</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script>document.write('<script src="books.js?v='+new Date().getTime()+'"><\/script><script src="combos.js?v='+new Date().getTime()+'"><\/script>');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Poppins','Hind Siliguri',sans-serif;background:#fbfbfd;color:#122043;}
+  :root{--navy:#0d1b3e;--orange:#f5820a;}
+  .wa-float{
+    position:fixed;bottom:80px;right:16px;z-index:9999;
+    width:52px;height:52px;border-radius:50%;
+    background:#25d366;color:#fff;font-size:26px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 24px rgba(37,211,102,.4);
+    text-decoration:none;transition:transform .25s, box-shadow .25s;
+  }
+  .wa-float:hover{transform:scale(1.1);box-shadow:0 10px 32px rgba(37,211,102,.5);color:#fff;}
+  .wa-float .pulse{
+    position:absolute;inset:0;border-radius:50%;
+    animation:wa-pulse 2s infinite;
+  }
+  @keyframes wa-pulse{
+    0%{box-shadow:0 0 0 0 rgba(37,211,102,.5);}
+    70%{box-shadow:0 0 0 16px rgba(37,211,102,0);}
+    100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}
+  }
+</style>
+</head>
+<body>
+
+<header class="bg-white border-b sticky top-0 z-50" style="border-color:#e9ecf3;">
+  <div class="max-w-6xl mx-auto px-6 flex items-center justify-between h-16">
+    <a href="index.html" class="flex items-center gap-3 no-underline">
+      <div class="w-10 h-10 rounded-full border-2 flex items-center justify-center font-extrabold text-lg flex-shrink-0" style="border-color:var(--orange);color:var(--orange);">R</div>
+      <div>
+        <div class="text-lg font-extrabold" style="color:var(--navy);">REXORA</div>
+        <div class="text-[10px] font-bold tracking-widest uppercase" style="color:var(--orange);">Admission Books</div>
+      </div>
+    </a>
+    <div class="flex items-center gap-4">
+      <a href="index.html#combos" class="flex items-center gap-2 text-sm font-semibold no-underline" style="color:var(--navy);">
+        <i class="fas fa-arrow-left"></i> Back
+      </a>
+      <a href="cart.html" class="relative flex items-center no-underline" style="color:var(--navy);font-size:20px;">
+        <i class="fas fa-cart-shopping"></i>
+        <span class="absolute -top-2 -right-3 bg-orange-500 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center" id="cartCountTop">0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="max-w-5xl mx-auto px-6 py-10" id="detailsContainer">
+  <div class="text-center py-20" id="loadingState">
+    <i class="fas fa-spinner fa-spin text-4xl" style="color:var(--orange);"></i>
+    <p class="mt-4 text-sm" style="color:#5b6478;">Loading...</p>
+  </div>
+</div>
+
+<section class="max-w-6xl mx-auto px-6 pb-16" id="relatedSection" style="display:none;">
+  <h2 class="text-2xl font-extrabold mb-6" style="color:var(--navy);">আরও <span style="color:var(--orange);">কম্বো প্যাক</span></h2>
+  <div class="grid md:grid-cols-2 gap-6" id="relatedGrid"></div>
+</section>
+
+<script>
+  function getCart(){ return JSON.parse(localStorage.getItem('rexoraCart')) || []; }
+  function setCart(c){ localStorage.setItem('rexoraCart', JSON.stringify(c)); }
+  function updateCartCount(){
+    var cart = getCart();
+    var total = cart.reduce(function(s,i){ return s + i.qty; }, 0);
+    var el = document.getElementById('cartCountTop');
+    if(el) el.textContent = total;
+  }
+
+  function orderNow(name, price, img){
+    var cart = getCart();
+    price = Number(price);
+    var existing = cart.find(function(item){ return item.name === name; });
+    if(existing){ existing.qty++; }
+    else { cart.push({name:name, price:price, img:img, qty:1, type:'combo'}); }
+    setCart(cart);
+    updateCartCount();
+    window.location.href = 'checkout.html';
+  }
+
+  var allBooks = window.booksData || [];
+  var combosData = window.combosData || [];
+  initPage();
+
+  function initPage(){
+    var params = new URLSearchParams(window.location.search);
+    var id = parseInt(params.get('combo')) || 1;
+    var combo = combosData.find(function(c){ return c.id === id; });
+    if(!combo) combo = combosData[0];
+
+    document.getElementById('loadingState').style.display = 'none';
+    renderComboDetails(combo);
+    renderRelatedCombos(combo);
+    updateCartCount();
+  }
+
+  function renderComboDetails(combo){
+    var container = document.getElementById('detailsContainer');
+    container.innerHTML = '';
+
+    var discount = Math.round((1 - combo.price / combo.oldPrice) * 100);
+    var icon = combo.badge === 'gift' ? 'fa-gift' : 'fa-star';
+    var bg = combo.bgGradient || 'linear-gradient(135deg, var(--navy), #1a2a5e)';
+
+    var bookList = combo.books.map(function(bid){
+      var b = allBooks.find(function(bb){ return bb.id === bid; });
+      if(!b) return '<div class="combo-modal-book"><div class="mname">বই ' + bid + '</div></div>';
+      return '<div class="combo-modal-book"><img src="' + b.image + '" alt="' + b.name + '" loading="lazy"><div class="mname">' + b.name + '</div></div>';
+    }).join('');
+
+    container.innerHTML = ''
+      + '<div class="bg-white rounded-2xl border overflow-hidden" style="border-color:#e9ecf3;">'
+        + '<div class="grid md:grid-cols-2 gap-0">'
+          // Image
+          + '<div class="flex items-center justify-center p-10" style="background:' + bg + ';">'
+            + '<div class="relative">'
+              + '<span class="combo-badge absolute top-2 left-2 inline-flex items-center gap-1.5 bg-white/20 backdrop-blur border border-white/30 px-3 py-1 rounded-full text-[10px] font-bold text-white z-2"><i class="fas ' + icon + '"></i> ' + combo.badgeText + '</span>'
+              + '<img src="' + combo.image + '" alt="' + combo.name + '" class="w-full max-w-[280px] max-h-[300px] object-contain drop-shadow-xl" style="filter:drop-shadow(0 12px 40px rgba(0,0,0,.45));">'
+            + '</div>'
+          + '</div>'
+          // Info
+          + '<div class="p-8 flex flex-col justify-center">'
+            + '<h1 class="text-3xl font-extrabold" style="color:var(--navy);">' + combo.title + '</h1>'
+            + '<p class="text-sm mt-2 leading-relaxed" style="color:#5b6478;">' + combo.subtitle + '</p>'
+            + '<div class="flex items-end gap-3 mt-6">'
+              + '<span class="text-4xl font-extrabold" style="color:var(--orange);">৳ ' + combo.price + '</span>'
+              + '<span class="text-lg line-through pb-1" style="color:#b0b0b0;">৳ ' + combo.oldPrice + '</span>'
+              + '<span class="px-2.5 py-1 rounded-lg text-xs font-bold text-white mb-1" style="background:#e74c3c;">-' + discount + '%</span>'
+            + '</div>'
+            + '<div class="flex items-center gap-2 mt-4 text-sm" style="color:#5b6478;">'
+              + '<i class="fas fa-box"></i> মোট ' + combo.books.length + 'টি বই'
+            + '</div>'
+            + '<div class="flex items-center gap-3 mt-6">'
+              + '<button onclick="orderNow(\'' + combo.name.replace(/'/g,"\\'") + '\',' + combo.price + ',\'' + combo.image + '\')" class="flex-1 py-3.5 rounded-xl text-sm font-bold text-white border-none cursor-pointer transition flex items-center justify-center gap-2" style="background:var(--orange);"><i class="fas fa-shopping-cart"></i> এখনই অর্ডার করুন</button>'
+              + '<a href="index.html" class="py-3.5 px-6 rounded-xl text-sm font-bold border-2 no-underline transition flex items-center gap-2" style="border-color:var(--navy);color:var(--navy);"><i class="fas fa-arrow-left"></i> আরও দেখুন</a>'
+            + '</div>'
+          + '</div>'
+        + '</div>'
+      + '</div>'
+      // Books included
+      + '<div class="max-w-4xl mx-auto mt-10 bg-white rounded-2xl border p-8" style="border-color:#e9ecf3;">'
+        + '<h2 class="text-xl font-extrabold mb-2" style="color:var(--navy);"><i class="fas fa-book-open" style="color:var(--orange);margin-right:10px;"></i>এই প্যাকেজের বইসমূহ</h2>'
+        + '<p class="text-sm mb-6" style="color:#5b6478;">নিচে এই কম্বো প্যাকেজের ' + combo.books.length + 'টি বইয়ের তালিকা দেওয়া হলো:</p>'
+        + '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:14px;">'
+          + bookList
+        + '</div>'
+      + '</div>'
+      // Description
+      + '<div class="max-w-4xl mx-auto mt-8 bg-white rounded-2xl border p-8" style="border-color:#e9ecf3;">'
+        + '<h2 class="text-xl font-extrabold mb-6 pb-4 border-b flex items-center gap-3" style="color:var(--navy);border-color:#e9ecf3;"><i class="fas fa-circle-info" style="color:var(--orange);"></i> কেন কিনবেন এই কম্বো প্যাক?</h2>'
+        + '<div class="space-y-4 text-sm leading-relaxed" style="color:#3d4a5c;">'
+          + '<p><strong>' + combo.title + '</strong> — মেডিকেল ও ভার্সিটি ভর্তি পরীক্ষার্থীদের জন্য সেরা বইগুলোর একটি সমন্বিত প্যাকেজ। আলাদাভাবে বই কিনলে মোট দাম পড়বে <strong>৳ ' + combo.oldPrice + '</strong>, কিন্তু এই প্যাকেজে পাচ্ছেন মাত্র <strong>৳ ' + combo.price + '</strong> এ — সাশ্রয় <strong>৳ ' + (combo.oldPrice - combo.price) + '</strong>!</p>'
+          + '<p>এই প্যাকেজে রয়েছে ভর্তি পরীক্ষার জন্য প্রয়োজনীয় সকল বিষয়ের বই — ইংরেজি, অ্যানাটমি, জীববিজ্ঞান, পদার্থবিজ্ঞান, রসায়ন, প্রশ্নব্যাংক ও আরও অনেক কিছু। প্রতিটি বই ১০০% অরিজিনাল এবং সর্বশেষ সিলেবাস অনুযায়ী আপডেটেড।</p>'
+          + '<div class="grid sm:grid-cols-2 gap-4 mt-4">'
+            + '<div class="flex items-start gap-3 bg-gray-50 rounded-xl p-4"><div class="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0" style="background:rgba(245,130,10,.15);color:var(--orange);"><i class="fas fa-check"></i></div><div><div class="font-bold text-sm" style="color:var(--navy);">১০০% অরিজিনাল</div><div class="text-xs mt-1" style="color:#5b6478;">সরাসরি প্রকাশক থেকে সংগৃহীত</div></div></div>'
+            + '<div class="flex items-start gap-3 bg-gray-50 rounded-xl p-4"><div class="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0" style="background:rgba(245,130,10,.15);color:var(--orange);"><i class="fas fa-truck"></i></div><div><div class="font-bold text-sm" style="color:var(--navy);">হোম ডেলিভারি</div><div class="text-xs mt-1" style="color:#5b6478;">সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</div></div></div>'
+            + '<div class="flex items-start gap-3 bg-gray-50 rounded-xl p-4"><div class="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0" style="background:rgba(245,130,10,.15);color:var(--orange);"><i class="fas fa-star"></i></div><div><div class="font-bold text-sm" style="color:var(--navy);">সর্বোচ্চ সাশ্রয়</div><div class="text-xs mt-1" style="color:#5b6478;">আলাদা কেনার চেয়ে অনেক কম দাম</div></div></div>'
+            + '<div class="flex items-start gap-3 bg-gray-50 rounded-xl p-4"><div class="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0" style="background:rgba(245,130,10,.15);color:var(--orange);"><i class="fas fa-graduation-cap"></i></div><div><div class="font-bold text-sm" style="color:var(--navy);;">পরীক্ষার প্রস্তুতি</div><div class="text-xs mt-1" style="color:#5b6478;">সকল বই একসাথে — সম্পূর্ণ প্রস্তুতি</div></div></div>'
+          + '</div>'
+        + '</div>'
+      + '</div>';
+
+    var s = document.createElement('style');
+    s.textContent = '.combo-modal-book{border:1px solid #e9ecf3;border-radius:10px;overflow:hidden;text-align:center;transition:box-shadow .2s;}.combo-modal-book:hover{box-shadow:0 6px 16px -8px rgba(0,0,0,.15);}.combo-modal-book img{width:100%;display:block;aspect-ratio:3/4;object-fit:cover;}.combo-modal-book .mname{font-size:11px;font-weight:600;color:#122043;padding:6px 4px;line-height:1.3;}';
+    document.head.appendChild(s);
+  }
+
+  function renderRelatedCombos(currentCombo){
+    var related = combosData.filter(function(c){ return c.id !== currentCombo.id; });
+    if(related.length === 0) return;
+
+    document.getElementById('relatedSection').style.display = 'block';
+    var grid = document.getElementById('relatedGrid');
+    grid.innerHTML = related.map(function(c){
+      var icon2 = c.badge === 'gift' ? 'fa-gift' : 'fa-star';
+      return '<a href="combo-details.html?combo=' + c.id + '" class="bg-white rounded-xl border overflow-hidden no-underline transition hover:shadow-lg flex md:flex-row flex-col" style="border-color:#e9ecf3;">'
+        + '<div class="flex items-center justify-center p-6 md:w-48 w-full" style="background:' + c.bgGradient + ';">'
+          + '<img src="' + c.image + '" alt="' + c.name + '" class="w-full max-w-[120px] max-h-[120px] object-contain drop-shadow-lg">'
+        + '</div>'
+        + '<div class="p-5 flex-1">'
+          + '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold" style="background:rgba(245,130,10,.15);color:var(--orange);"><i class="fas ' + icon2 + '"></i> ' + c.badgeText + '</span>'
+          + '<h3 class="font-extrabold text-base mt-2" style="color:var(--navy);">' + c.title + '</h3>'
+          + '<p class="text-xs mt-1" style="color:#5b6478;">' + c.subtitle + '</p>'
+          + '<div class="flex items-center gap-3 mt-3">'
+            + '<span class="font-extrabold text-lg" style="color:var(--orange);">৳ ' + c.price + '</span>'
+            + '<span class="text-xs line-through" style="color:#b0b0b0;">৳ ' + c.oldPrice + '</span>'
+          + '</div>'
+        + '</div>'
+      + '</a>';
+    }).join('');
+  }
+</script>
+
+<a href="https://wa.me/8801610877031" target="_blank" class="wa-float" aria-label="WhatsApp">
+  <span class="pulse"></span>
+  <i class="fab fa-whatsapp"></i>
+</a>
+</body>
+</html>

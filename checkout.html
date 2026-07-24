@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — REXORA</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Poppins','Hind Siliguri',sans-serif;background:#fbfbfd;color:#122043;}
+  :root{--navy:#0d1b3e;--orange:#f5820a;}
+  .wa-float{
+    position:fixed;bottom:80px;right:16px;z-index:9999;
+    width:52px;height:52px;border-radius:50%;
+    background:#25d366;color:#fff;font-size:26px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 24px rgba(37,211,102,.4);
+    text-decoration:none;transition:transform .25s, box-shadow .25s;
+  }
+  .wa-float:hover{transform:scale(1.1);box-shadow:0 10px 32px rgba(37,211,102,.5);color:#fff;}
+  .wa-float .pulse{
+    position:absolute;inset:0;border-radius:50%;
+    animation:wa-pulse 2s infinite;
+  }
+  @keyframes wa-pulse{
+    0%{box-shadow:0 0 0 0 rgba(37,211,102,.5);}
+    70%{box-shadow:0 0 0 16px rgba(37,211,102,0);}
+    100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}
+  }
+  input:focus, select:focus{outline:none;border-color:var(--orange) !important;}
+</style>
+</head>
+<body>
+
+<header class="bg-white border-b sticky top-0 z-50" style="border-color:#e9ecf3;">
+  <div class="max-w-6xl mx-auto px-6 flex items-center justify-between h-16">
+    <a href="index.html" class="flex items-center gap-3 no-underline">
+      <div class="w-10 h-10 rounded-full border-2 flex items-center justify-center font-extrabold text-lg flex-shrink-0" style="border-color:var(--orange);color:var(--orange);">R</div>
+      <div>
+        <div class="text-lg font-extrabold" style="color:var(--navy);">REXORA</div>
+        <div class="text-[10px] font-bold tracking-widest uppercase" style="color:var(--orange);">Admission Books</div>
+      </div>
+    </a>
+    <a href="cart.html" class="flex items-center gap-2 text-sm font-semibold no-underline" style="color:var(--navy);">
+      <i class="fas fa-arrow-left"></i> Back to Cart
+    </a>
+  </div>
+</header>
+
+<div class="max-w-5xl mx-auto px-6 py-10">
+  <h1 class="text-3xl font-extrabold mb-2" style="color:var(--navy);">Checkout <span style="color:var(--orange);">অর্ডার</span></h1>
+  <p class="text-sm mb-8" style="color:#5b6478;">নিচে আপনার তথ্য দিন এবং অর্ডার নিশ্চিত করুন</p>
+
+  <div class="grid md:grid-cols-5 gap-8">
+    <!-- Form -->
+    <div class="md:col-span-3">
+      <div class="bg-white rounded-2xl border p-6" style="border-color:#e9ecf3;">
+        <h2 class="text-base font-extrabold mb-5 flex items-center gap-2" style="color:var(--navy);"><i class="fas fa-user" style="color:var(--orange);"></i> প্রাপকের তথ্য</h2>
+        <form id="checkoutForm" onsubmit="submitOrder(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold mb-1.5" style="color:var(--navy);">পূর্ণ নাম <span style="color:#e74c3c;">*</span></label>
+            <input type="text" id="name" required placeholder="আপনার নাম লিখুন" class="w-full px-4 py-3 rounded-xl text-sm border" style="border-color:#e9ecf3;color:var(--navy);background:#fafbfd;">
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1.5" style="color:var(--navy);">মোবাইল নম্বর <span style="color:#e74c3c;">*</span></label>
+            <input type="tel" id="phone" required placeholder="০১XXX-XXXXXX" class="w-full px-4 py-3 rounded-xl text-sm border" style="border-color:#e9ecf3;color:var(--navy);background:#fafbfd;">
+          </div>
+          <div class="border-t pt-4" style="border-color:#e9ecf3;">
+            <p class="text-xs font-bold mb-3 flex items-center gap-2" style="color:var(--navy);"><i class="fas fa-location-dot" style="color:var(--orange);"></i> ডেলিভারি ঠিকানা</p>
+            <div class="space-y-3">
+              <div>
+                <label class="block text-xs font-medium mb-1" style="color:#5b6478;">গ্রাম / এলাকা <span style="color:#e74c3c;">*</span></label>
+                <input type="text" id="village" required placeholder="যেই জায়গায় ডেলিভারি নিতে চান সেই জায়গার নাম লিখুন" class="w-full px-4 py-3 rounded-xl text-sm border" style="border-color:#e9ecf3;color:var(--navy);background:#fafbfd;">
+              </div>
+              <div>
+                <label class="block text-xs font-medium mb-1" style="color:#5b6478;">থানা / উপজেলা <span style="color:#e74c3c;">*</span></label>
+                <input type="text" id="thana" required placeholder="থানার নাম লিখুন" class="w-full px-4 py-3 rounded-xl text-sm border" style="border-color:#e9ecf3;color:var(--navy);background:#fafbfd;">
+              </div>
+              <div>
+                <label class="block text-xs font-medium mb-1" style="color:#5b6478;">জেলা <span style="color:#e74c3c;">*</span></label>
+                <select id="district" required class="w-full px-4 py-3 rounded-xl text-sm border appearance-none" style="border-color:#e9ecf3;color:var(--navy);background:#fafbfd url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%235b6478%22><path d=%22M7 10l5 5 5-5z%22/></svg>') no-repeat right 12px center;background-size:20px;">
+                  <option value="">— জেলা নির্বাচন করুন —</option>
+                  <option value="Bagerhat">বাগেরহাট</option>
+                  <option value="Bandarban">বান্দরবান</option>
+                  <option value="Barguna">বরগুনা</option>
+                  <option value="Barishal">বরিশাল</option>
+                  <option value="Bhola">ভোলা</option>
+                  <option value="Bogra">বগুড়া</option>
+                  <option value="Brahmanbaria">ব্রাহ্মণবাড়িয়া</option>
+                  <option value="Chandpur">চাঁদপুর</option>
+                  <option value="Chapainawabganj">চাঁপাইনবাবগঞ্জ</option>
+                  <option value="Chattogram">চট্টগ্রাম</option>
+                  <option value="Chuadanga">চুয়াডাঙ্গা</option>
+                  <option value="Coxsbazar">কক্সবাজার</option>
+                  <option value="Cumilla">কুমিল্লা</option>
+                  <option value="Dhaka">ঢাকা</option>
+                  <option value="Dinajpur">দিনাজপুর</option>
+                  <option value="Faridpur">ফরিদপুর</option>
+                  <option value="Feni">ফেনী</option>
+                  <option value="Gaibandha">গাইবান্ধা</option>
+                  <option value="Gazipur">গাজীপুর</option>
+                  <option value="Gopalganj">গোপালগঞ্জ</option>
+                  <option value="Habiganj">হবিগঞ্জ</option>
+                  <option value="Jamalpur">জামালপুর</option>
+                  <option value="Jashore">যশোর</option>
+                  <option value="Jhalokati">ঝালকাঠি</option>
+                  <option value="Jhenaidah">ঝিনাইদহ</option>
+                  <option value="Joypurhat">জয়পুরহাট</option>
+                  <option value="Khagrachhari">খাগড়াছড়ি</option>
+                  <option value="Kushtia">কুষ্টিয়া</option>
+                  <option value="Kishoreganj">কিশোরগঞ্জ</option>
+                  <option value="Khulna">খুলনা</option>
+                  <option value="Lakshmipur">লক্ষ্মীপুর</option>
+                  <option value="Lalmonirhat">লালমনিরহাট</option>
+                  <option value="Madaripur">মাদারীপুর</option>
+                  <option value="Magura">মাগুরা</option>
+                  <option value="Manikganj">মানিকগঞ্জ</option>
+                  <option value="Meherpur">মেহেরপুর</option>
+                  <option value="Moulvibazar">মৌলভীবাজার</option>
+                  <option value="Munshiganj">মুন্সীগঞ্জ</option>
+                  <option value="Mymensingh">ময়মনসিংহ</option>
+                  <option value="Naogaon">নওগাঁ</option>
+                  <option value="Narail">নড়াইল</option>
+                  <option value="Narayanganj">নারায়ণগঞ্জ</option>
+                  <option value="Narsingdi">নরসিংদী</option>
+                  <option value="Natore">নাটোর</option>
+                  <option value="Nawabganj">নবাবগঞ্জ</option>
+                  <option value="Netrokona">নেত্রকোণা</option>
+                  <option value="Nilphamari">নীলফামারী</option>
+                  <option value="Noakhali">নোয়াখালী</option>
+                  <option value="Pabna">পাবনা</option>
+                  <option value="Panchagarh">পঞ্চগড়</option>
+                  <option value="Patuakhali">পটুয়াখালী</option>
+                  <option value="Pirojpur">পিরোজপুর</option>
+                  <option value="Rajbari">রাজবাড়ী</option>
+                  <option value="Rajshahi">রাজশাহী</option>
+                  <option value="Rangamati">রাঙ্গামাটি</option>
+                  <option value="Rangpur">রংপুর</option>
+                  <option value="Satkhira">সাতক্ষীরা</option>
+                  <option value="Shariatpur">শরীয়তপুর</option>
+                  <option value="Sherpur">শেরপুর</option>
+                  <option value="Sirajganj">সিরাজগঞ্জ</option>
+                  <option value="Sunamganj">সুনামগঞ্জ</option>
+                  <option value="Sylhet">সিলেট</option>
+                  <option value="Tangail">টাঙ্গাইল</option>
+                  <option value="Thakurgaon">ঠাকুরগাঁও</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="w-full mt-2 py-3.5 rounded-xl text-sm font-bold text-white border-none cursor-pointer transition flex items-center justify-center gap-2" style="background:var(--orange);">
+            <i class="fas fa-check-circle"></i> অর্ডার নিশ্চিত করুন
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Order Summary -->
+    <div class="md:col-span-2">
+      <div class="bg-white rounded-2xl border p-6 sticky top-24" style="border-color:#e9ecf3;">
+        <h2 class="text-base font-extrabold mb-4 flex items-center gap-2" style="color:var(--navy);"><i class="fas fa-receipt" style="color:var(--orange);"></i> অর্ডার সংক্ষিপ্ত</h2>
+        <div id="orderItems" class="space-y-3"></div>
+        <div class="border-t pt-4 mt-4 space-y-2" style="border-color:#e9ecf3;">
+          <div class="flex items-center justify-between text-sm">
+            <span style="color:#5b6478;">সাবটোটাল</span>
+            <span class="font-semibold" style="color:var(--navy);" id="subtotal">৳ 0</span>
+          </div>
+          <div class="flex items-center justify-between text-sm">
+            <span style="color:#5b6478;">ডেলিভারি চার্জ</span>
+            <span class="font-semibold" style="color:var(--navy);" id="delivery">৳ 0</span>
+          </div>
+          <div class="flex items-center justify-between text-sm" style="color:#5b6478;">
+            <span><i class="fas fa-motorcycle mr-1" style="color:var(--orange);"></i> পদ্ধতি</span>
+            <span class="font-semibold" style="color:var(--orange);">Cash on Delivery</span>
+          </div>
+          <div class="border-t pt-3 flex items-center justify-between text-lg font-extrabold" style="border-color:#e9ecf3;">
+            <span style="color:var(--navy);">মোট</span>
+            <span id="total" style="color:var(--orange);">৳ 0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="successPopup" class="fixed inset-0 z-[200] hidden items-center justify-center bg-black/50 backdrop-blur-sm"></div>
+
+<script>
+  function getCart(){ return JSON.parse(localStorage.getItem('rexoraCart')) || []; }
+  function setCart(c){ localStorage.setItem('rexoraCart', JSON.stringify(c)); }
+
+  function renderSummary(){
+    var cart = getCart();
+    var container = document.getElementById('orderItems');
+    var totalItems = 0, subtotal = 0;
+
+    container.innerHTML = '';
+    cart.forEach(function(item){
+      totalItems += item.qty;
+      subtotal += item.price * item.qty;
+      container.innerHTML += '<div class="flex items-center gap-3 pb-3 border-b" style="border-color:#f0f2f6;"><div class="w-12 h-14 rounded-lg overflow-hidden flex-shrink-0 bg-gray-100"><img src="' + item.img + '" alt="' + item.name + '" class="w-full h-full object-cover" onerror="this.style.display=\'none\'"></div><div class="flex-1 min-w-0"><div class="font-bold text-xs" style="color:var(--navy);">' + item.name + '</div><div class="text-xs mt-1" style="color:#5b6478;">x' + item.qty + '</div></div><div class="font-bold text-sm" style="color:var(--orange);">৳ ' + (item.price * item.qty).toLocaleString() + '</div></div>';
+    });
+
+    var hasCombo = cart.some(function(item){ return item.type === 'combo'; });
+    var delivery = hasCombo ? 250 : 95;
+    var total = subtotal + delivery;
+
+    document.getElementById('subtotal').textContent = '৳ ' + subtotal.toLocaleString();
+    document.getElementById('delivery').textContent = '৳ ' + delivery.toLocaleString();
+    document.getElementById('total').textContent = '৳ ' + total.toLocaleString();
+  }
+
+  function submitOrder(e){
+    e.preventDefault();
+    var name = document.getElementById('name').value.trim();
+    var phone = document.getElementById('phone').value.trim();
+    var village = document.getElementById('village').value.trim();
+    var thana = document.getElementById('thana').value.trim();
+    var district = document.getElementById('district').value;
+
+    if(!name || !phone || !village || !thana || !district){
+      alert('সব তথ্য পূরণ করুন');
+      return;
+    }
+
+    var cart = getCart();
+    if(cart.length === 0){
+      alert('আপনার কার্ট খালি!');
+      window.location.href = 'index.html';
+      return;
+    }
+
+    var itemsTxt = cart.map(function(item){
+      return item.name + '  x' + item.qty + '  = \u09F3' + (item.price * item.qty).toLocaleString();
+    }).join('%0A');
+
+    var subtotal = cart.reduce(function(s,item){ return s + item.price * item.qty; }, 0);
+    var hasCombo = cart.some(function(item){ return item.type === 'combo'; });
+    var delivery = hasCombo ? 250 : 95;
+    var total = subtotal + delivery;
+
+    var msg = '\uD83D\uDED2 *নতুন অর্ডার*%0A%0A'
+      + '\uD83D\uDC64 *নাম:* ' + name + '%0A'
+      + '\uD83D\uDCDE *মোবাইল:* ' + phone + '%0A'
+      + '\uD83D\uDCCD *গ্রাম/এলাকা:* ' + village + '%0A'
+      + '\uD83C\uDFD8\uFE0F *থানা:* ' + thana + '%0A'
+      + '\uD83C\uDFF0 *জেলা:* ' + district + '%0A%0A'
+      + '\uD83D\uDCE6 *পণ্যসমূহ:*%0A' + itemsTxt + '%0A%0A'
+      + '\uD83D\uDCB0 *সাবটোটাল:* \u09F3' + subtotal.toLocaleString() + '%0A'
+      + '\uD83D\uDE9A *ডেলিভারি চার্জ:* \u09F3' + delivery + '%0A'
+      + '\uD83E\uDDFE *মোট:* \u09F3' + total.toLocaleString() + '%0A'
+      + '\uD83D\uDCB5 *পদ্ধতি:* Cash on Delivery';
+
+    localStorage.removeItem('rexoraCart');
+    window.open('https://wa.me/8801610877031?text=' + msg, '_blank');
+
+    var popup = document.getElementById('successPopup');
+    popup.style.display = 'flex';
+    popup.innerHTML = '<div class="bg-white rounded-2xl p-8 max-w-sm mx-4 text-center"><div class="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4" style="background:#e8f5e9;"><i class="fas fa-check text-2xl" style="color:#2e7d32;"></i></div><h3 class="text-xl font-extrabold mb-2" style="color:var(--navy);">অর্ডার সফল হয়েছে!</h3><p class="text-sm mb-2" style="color:#5b6478;">আপনার অর্ডারটি গ্রহণ করা হয়েছে।</p><p class="text-sm mb-5" style="color:#5b6478;">আমাদের প্রতিনিধি শীঘ্রই আপনার সাথে WhatsApp এ যোগাযোগ করবে।</p><button onclick="window.location=\'index.html\'" class="px-8 py-3 rounded-xl text-sm font-bold text-white border-none cursor-pointer" style="background:var(--orange);">হোম পেজে যান</button></div>';
+  }
+
+  renderSummary();
+</script>
+
+<a href="https://wa.me/8801610877031" target="_blank" class="wa-float" aria-label="WhatsApp">
+  <span class="pulse"></span>
+  <i class="fab fa-whatsapp"></i>
+</a>
+</body>
+</html>

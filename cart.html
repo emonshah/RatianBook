@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopping Cart — REXORA</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Poppins','Hind Siliguri',sans-serif;background:#fbfbfd;color:#122043;}
+  :root{--navy:#0d1b3e;--orange:#f5820a;}
+  .wa-float{
+    position:fixed;bottom:80px;right:16px;z-index:9999;
+    width:52px;height:52px;border-radius:50%;
+    background:#25d366;color:#fff;font-size:26px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 24px rgba(37,211,102,.4);
+    text-decoration:none;transition:transform .25s, box-shadow .25s;
+  }
+  .wa-float:hover{transform:scale(1.1);box-shadow:0 10px 32px rgba(37,211,102,.5);color:#fff;}
+  .wa-float .pulse{
+    position:absolute;inset:0;border-radius:50%;
+    animation:wa-pulse 2s infinite;
+  }
+  @keyframes wa-pulse{
+    0%{box-shadow:0 0 0 0 rgba(37,211,102,.5);}
+    70%{box-shadow:0 0 0 16px rgba(37,211,102,0);}
+    100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}
+  }
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<header class="bg-white border-b sticky top-0 z-50" style="border-color:#e9ecf3;">
+  <div class="max-w-6xl mx-auto px-6 flex items-center justify-between h-16">
+    <a href="index.html" class="flex items-center gap-3 no-underline">
+      <div class="w-10 h-10 rounded-full border-2 flex items-center justify-center font-extrabold text-lg flex-shrink-0" style="border-color:var(--orange);color:var(--orange);">R</div>
+      <div>
+        <div class="text-lg font-extrabold" style="color:var(--navy);">REXORA</div>
+        <div class="text-[10px] font-bold tracking-widest uppercase" style="color:var(--orange);">Admission Books</div>
+      </div>
+    </a>
+    <a href="index.html" class="flex items-center gap-2 text-sm font-semibold no-underline" style="color:var(--navy);">
+      <i class="fas fa-arrow-left"></i> Continue Shopping
+    </a>
+  </div>
+</header>
+
+<!-- Cart -->
+<div class="max-w-4xl mx-auto px-6 py-10">
+  <h1 class="text-3xl font-extrabold mb-2" style="color:var(--navy);">Shopping <span style="color:var(--orange);">Cart</span></h1>
+  <p class="text-sm mb-8" style="color:#5b6478;" id="cartSubtitle">Your cart is empty</p>
+
+  <div id="cartItems" class="space-y-4"></div>
+
+  <!-- Empty state -->
+  <div id="emptyState" class="text-center py-20 hidden">
+    <i class="fas fa-shopping-cart text-6xl mb-4" style="color:#e9ecf3;"></i>
+    <p class="text-lg font-semibold" style="color:var(--navy);">Your cart is empty</p>
+    <p class="text-sm mt-2" style="color:#5b6478;">Browse our books and add some items!</p>
+    <a href="index.html" class="inline-flex items-center gap-2 mt-6 px-6 py-3 rounded-lg text-sm font-bold text-white no-underline" style="background:var(--orange);">Browse Books</a>
+  </div>
+
+  <!-- Summary -->
+  <div id="cartSummary" class="hidden mt-8 bg-white rounded-2xl p-6 border" style="border-color:#e9ecf3;">
+    <div class="flex items-center justify-between text-base font-semibold mb-3" style="color:var(--navy);">
+      <span>Subtotal</span>
+      <span id="subtotal">৳ 0</span>
+    </div>
+    <div class="flex items-center justify-between text-sm mb-1" style="color:#5b6478;">
+      <span>Delivery Charge</span>
+      <span id="deliveryCharge">৳ 0</span>
+    </div>
+    <div class="flex items-center justify-between text-sm mb-4" style="color:#5b6478;">
+      <span><i class="fas fa-motorcycle mr-1" style="color:var(--orange);"></i> Cash on Delivery</span>
+      <span class="font-semibold" style="color:var(--orange);">Available</span>
+    </div>
+    <div class="border-t pt-4 flex items-center justify-between text-lg font-extrabold" style="border-color:#e9ecf3;color:var(--navy);">
+      <span>Total</span>
+      <span id="total" style="color:var(--orange);">৳ 0</span>
+    </div>
+    <a href="checkout.html" class="w-full mt-5 py-3 rounded-xl text-sm font-bold text-white no-underline cursor-pointer transition flex items-center justify-center gap-2" style="background:var(--orange);">
+      <i class="fas fa-check-circle"></i> অর্ডার কনফার্ম করুন
+    </a>
+  </div>
+</div>
+
+<script>
+  function getCart(){ return JSON.parse(localStorage.getItem('rexoraCart')) || []; }
+  function setCart(c){ localStorage.setItem('rexoraCart', JSON.stringify(c)); }
+
+  function render(){
+    var cart = getCart();
+    var container = document.getElementById('cartItems');
+    var empty = document.getElementById('emptyState');
+    var summary = document.getElementById('cartSummary');
+    var subtitle = document.getElementById('cartSubtitle');
+
+    container.innerHTML = '';
+    var totalItems = 0, totalPrice = 0;
+
+    if(cart.length === 0){
+      empty.classList.remove('hidden');
+      summary.classList.add('hidden');
+      subtitle.textContent = 'Your cart is empty';
+      return;
+    }
+
+    empty.classList.add('hidden');
+    summary.classList.remove('hidden');
+
+    cart.forEach(function(item, i){
+      totalItems += item.qty;
+      totalPrice += item.price * item.qty;
+
+      var div = document.createElement('div');
+      div.className = 'bg-white rounded-2xl p-4 flex items-center gap-4 border';
+      div.style.borderColor = '#e9ecf3';
+      div.innerHTML = `
+        <div class="w-16 h-20 rounded-lg overflow-hidden flex-shrink-0 bg-gray-100">
+          <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover" onerror="this.style.display='none'">
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="font-bold text-sm" style="color:var(--navy);">${item.name}</div>
+          <div class="font-extrabold text-sm mt-1" style="color:var(--orange);">৳ ${item.price.toLocaleString()}</div>
+        </div>
+        <div class="flex items-center gap-3">
+          <button class="w-8 h-8 rounded-lg border flex items-center justify-center text-sm cursor-pointer transition hover:bg-gray-50" style="border-color:#e9ecf3;color:var(--navy);" onclick="changeQty(${i},-1)">−</button>
+          <span class="font-bold text-sm w-6 text-center" style="color:var(--navy);">${item.qty}</span>
+          <button class="w-8 h-8 rounded-lg border flex items-center justify-center text-sm cursor-pointer transition hover:bg-gray-50" style="border-color:#e9ecf3;color:var(--navy);" onclick="changeQty(${i},1)">+</button>
+        </div>
+        <button class="text-sm cursor-pointer transition hover:opacity-70 bg-transparent border-none" style="color:#c0392b;" onclick="removeItem(${i})"><i class="fas fa-trash-can"></i></button>
+      `;
+      container.appendChild(div);
+    });
+
+    var hasCombo = cart.some(function(item){ return item.type === 'combo'; });
+    var delivery = hasCombo ? 250 : 95;
+
+    subtitle.textContent = totalItems + ' item' + (totalItems > 1 ? 's' : '') + ' in your cart';
+    document.getElementById('subtotal').textContent = '৳ ' + totalPrice.toLocaleString();
+    document.getElementById('deliveryCharge').textContent = '৳ ' + delivery.toLocaleString();
+    document.getElementById('total').textContent = '৳ ' + (totalPrice + delivery).toLocaleString();
+  }
+
+  function changeQty(i, delta){
+    var cart = getCart();
+    cart[i].qty += delta;
+    if(cart[i].qty <= 0) cart.splice(i,1);
+    setCart(cart);
+    render();
+  }
+
+  function removeItem(i){
+    var cart = getCart();
+    cart.splice(i,1);
+    setCart(cart);
+    render();
+  }
+
+  render();
+</script>
+
+<a href="https://wa.me/8801610877031" target="_blank" class="wa-float" aria-label="WhatsApp">
+  <span class="pulse"></span>
+  <i class="fab fa-whatsapp"></i>
+</a>
+</body>
+</html>
